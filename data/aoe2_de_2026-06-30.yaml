@@ -1,0 +1,132 @@
+schema_version: 1
+metadata:
+  game: "Age of Empires II: Definitive Edition"
+  snapshot_date: "2026-06-30"
+  notes: "Generic stats only. Primary-hit calculations exclude civilization bonuses, terrain, accuracy, extra projectiles, splash, and garrison effects."
+
+# Attack and armor keys are semantic armor classes. Missing armor classes resolve
+# to the engine default of 1000, so bonuses apply only to listed defender classes.
+unit_lines:
+  - id: militia
+    name: Militia line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Militia_(Age_of_Empires_II)
+    tiers:
+      - {id: militia, name: Militia, age: Dark Age, stats: {hp: 40, attacks: {melee: 4, pierce: 0}, armors: {melee: 0, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: man_at_arms, name: Man-at-Arms, age: Feudal Age, stats: {hp: 45, attacks: {melee: 6, pierce: 0, shock_infantry: 2}, armors: {melee: 0, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: long_swordsman, name: Long Swordsman, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0, shock_infantry: 6}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: two_handed_swordsman, name: Two-Handed Swordsman, age: Imperial Age, stats: {hp: 60, attacks: {melee: 12, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: champion, name: Champion, age: Imperial Age, stats: {hp: 70, attacks: {melee: 13, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+
+  - id: spearman
+    name: Spearman line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Spearman_(Age_of_Empires_II)
+    tiers:
+      - {id: spearman, name: Spearman, age: Feudal Age, stats: {hp: 45, attacks: {melee: 3, pierce: 0, cavalry: 15, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: pikeman, name: Pikeman, age: Castle Age, stats: {hp: 55, attacks: {melee: 4, pierce: 0, cavalry: 22, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: halberdier, name: Halberdier, age: Imperial Age, stats: {hp: 60, attacks: {melee: 6, pierce: 0, cavalry: 32, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+
+  - id: archer
+    name: Archer line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Archer_(Age_of_Empires_II)
+    tiers:
+      - {id: archer, name: Archer, age: Feudal Age, stats: {hp: 30, attacks: {pierce: 4, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+      - {id: crossbowman, name: Crossbowman, age: Castle Age, stats: {hp: 35, attacks: {pierce: 5, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+      - {id: arbalester, name: Arbalester, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 6, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+
+  - id: skirmisher
+    name: Skirmisher line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Skirmisher_(Age_of_Empires_II)
+    tiers:
+      - {id: skirmisher, name: Skirmisher, age: Feudal Age, stats: {hp: 30, attacks: {pierce: 2, archer: 3, spearman: 3, cavalry_archer: 0}, armors: {melee: 0, pierce: 3, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+      - {id: elite_skirmisher, name: Elite Skirmisher, age: Castle Age, stats: {hp: 35, attacks: {pierce: 3, archer: 4, spearman: 4, cavalry_archer: 2}, armors: {melee: 0, pierce: 4, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+
+  - id: cavalry_archer
+    name: Cavalry Archer line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Cavalry_Archer_(Age_of_Empires_II)
+    tiers:
+      - {id: cavalry_archer, name: Cavalry Archer, age: Castle Age, stats: {hp: 50, attacks: {pierce: 6, spearman: 2}, armors: {melee: 0, pierce: 0, archer: 0, cavalry_archer: 0, cavalry: 0}, costs: {wood: 40, gold: 60}}}
+      - {id: heavy_cavalry_archer, name: Heavy Cavalry Archer, age: Imperial Age, stats: {hp: 60, attacks: {pierce: 7, spearman: 4}, armors: {melee: 1, pierce: 0, archer: 0, cavalry_archer: 0, cavalry: 0}, costs: {wood: 40, gold: 60}}}
+
+  - id: hand_cannoneer
+    name: Hand Cannoneer
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Hand_Cannoneer
+    tiers:
+      - {id: hand_cannoneer, name: Hand Cannoneer, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 17, infantry: 10, spearman: 1, ram: 2}, armors: {melee: 1, pierce: 0, archer: 0, gunpowder: 0}, costs: {food: 45, gold: 50}}}
+
+  - id: scout_cavalry
+    name: Scout Cavalry line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Scout_Cavalry_(Age_of_Empires_II)
+    tiers:
+      - {id: scout_cavalry, name: Scout Cavalry, age: Feudal Age, stats: {hp: 45, attacks: {melee: 5, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+      - {id: light_cavalry, name: Light Cavalry, age: Castle Age, stats: {hp: 60, attacks: {melee: 7, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+      - {id: hussar, name: Hussar, age: Imperial Age, stats: {hp: 75, attacks: {melee: 7, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+
+  - id: knight
+    name: Knight line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Knight_(Age_of_Empires_II)
+    tiers:
+      - {id: knight, name: Knight, age: Castle Age, stats: {hp: 100, attacks: {melee: 10, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
+      - {id: cavalier, name: Cavalier, age: Imperial Age, stats: {hp: 120, attacks: {melee: 12, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
+      - {id: paladin, name: Paladin, age: Imperial Age, stats: {hp: 160, attacks: {melee: 14, pierce: 0}, armors: {melee: 2, pierce: 3, cavalry: 0}, costs: {food: 60, gold: 75}}}
+
+  - id: ram
+    name: Ram line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Battering_Ram_(Age_of_Empires_II)
+    tiers:
+      - {id: battering_ram, name: Battering Ram, age: Castle Age, stats: {hp: 175, attacks: {melee: 2, pierce: 0, siege: 40}, armors: {melee: -3, pierce: 180, siege: 0, ram: 0}, costs: {wood: 160, gold: 75}}}
+      - {id: capped_ram, name: Capped Ram, age: Imperial Age, stats: {hp: 200, attacks: {melee: 3, pierce: 0, siege: 50}, armors: {melee: -2, pierce: 190, siege: 0, ram: 1}, costs: {wood: 160, gold: 75}}}
+      - {id: siege_ram, name: Siege Ram, age: Imperial Age, stats: {hp: 270, attacks: {melee: 4, pierce: 0, siege: 65}, armors: {melee: -1, pierce: 195, siege: 0, ram: 2}, costs: {wood: 160, gold: 75}}}
+
+  - id: mangonel
+    name: Mangonel line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Mangonel_(Age_of_Empires_II)
+    tiers:
+      - {id: mangonel, name: Mangonel, age: Castle Age, stats: {hp: 50, attacks: {melee: 40, pierce: 0, siege: 12, heavy_siege: 40}, armors: {melee: 0, pierce: 6, siege: 0}, costs: {wood: 160, gold: 135}}}
+      - {id: onager, name: Onager, age: Imperial Age, stats: {hp: 60, attacks: {melee: 50, pierce: 0, siege: 12, heavy_siege: 50}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 160, gold: 135}}}
+      - {id: siege_onager, name: Siege Onager, age: Imperial Age, stats: {hp: 70, attacks: {melee: 75, pierce: 0, siege: 12, heavy_siege: 60}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 160, gold: 135}}}
+
+  - id: scorpion
+    name: Scorpion line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Scorpion_(Age_of_Empires_II)
+    tiers:
+      - {id: scorpion, name: Scorpion, age: Castle Age, stats: {hp: 40, attacks: {melee: 0, pierce: 11, infantry: 1, ram: 1}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 75, gold: 75}}}
+      - {id: heavy_scorpion, name: Heavy Scorpion, age: Imperial Age, stats: {hp: 60, attacks: {melee: 0, pierce: 14, infantry: 2, ram: 2}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 75, gold: 75}}}
+
+  - id: bombard_cannon
+    name: Bombard Cannon
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Bombard_Cannon
+    tiers:
+      - {id: bombard_cannon, name: Bombard Cannon, age: Imperial Age, stats: {hp: 80, attacks: {melee: 40, pierce: 0, siege: 20, heavy_siege: 40}, armors: {melee: 2, pierce: 5, siege: 0, gunpowder: 0}, costs: {wood: 225, gold: 225}}}
+
+upgrades:
+  - {id: forging, name: Forging, age: Feudal Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 1}}, source: https://ageofempires.fandom.com/wiki/Forging}
+  - {id: iron_casting, name: Iron Casting, age: Castle Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 1}}, source: https://ageofempires.fandom.com/wiki/Iron_Casting}
+  - {id: blast_furnace, name: Blast Furnace, age: Imperial Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 2}}, source: https://ageofempires.fandom.com/wiki/Blast_Furnace}
+  - {id: fletching, name: Fletching, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Fletching}
+  - {id: bodkin_arrow, name: Bodkin Arrow, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Bodkin_Arrow}
+  - {id: bracer, name: Bracer, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Bracer}
+  - {id: chemistry, name: Chemistry, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, scorpion], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chemistry_(Age_of_Empires_II)}
+  - {id: scale_mail, name: Scale Mail Armor, age: Feudal Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Scale_Mail_Armor}
+  - {id: chain_mail, name: Chain Mail Armor, age: Castle Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chain_Mail_Armor}
+  - {id: plate_mail, name: Plate Mail Armor, age: Imperial Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Plate_Mail_Armor}
+  - {id: gambesons, name: Gambesons, age: Castle Age, applies_to: [militia], modifiers: {armors: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Gambesons}
+  - {id: padded_archer, name: Padded Archer Armor, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Padded_Archer_Armor}
+  - {id: leather_archer, name: Leather Archer Armor, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Leather_Archer_Armor}
+  - {id: ring_archer, name: Ring Archer Armor, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Ring_Archer_Armor}
+  - {id: scale_barding, name: Scale Barding Armor, age: Feudal Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Scale_Barding_Armor}
+  - {id: chain_barding, name: Chain Barding Armor, age: Castle Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chain_Barding_Armor}
+  - {id: plate_barding, name: Plate Barding Armor, age: Imperial Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Plate_Barding_Armor}
+  - {id: bloodlines, name: Bloodlines, age: Feudal Age, applies_to: [scout_cavalry, knight, cavalry_archer], modifiers: {hp: 20}, source: https://ageofempires.fandom.com/wiki/Bloodlines}
+  - {id: parthian_tactics, name: Parthian Tactics, age: Imperial Age, applies_to: [cavalry_archer], modifiers: {attacks: {spearman: 2}, armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Parthian_Tactics}
