@@ -17,7 +17,16 @@ dependencies = [
 test = ["pytest>=8.0,<9"]
 
 [tool.setuptools]
-py-modules = ["damage_calculations", "app"]
+py-modules = [
+    "damage_calculations",
+    "composition_data",
+    "composition_matchups",
+    "deterministic_simulation",
+    "group_combat",
+    "opening_movement",
+    "app",
+    "matchup_app",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

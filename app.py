@@ -13,7 +13,7 @@ from damage_calculations import (
     Upgrade,
     calculate_damage,
     get_dataset,
-    resolve_unit,
+    resolve_civilization_unit,
 )
 
 
@@ -100,51 +100,59 @@ def resource_chip(label: str, value: float, css_class: str) -> str:
 def unit_controls(side: str, title: str, data: CombatDataset, default_index: int) -> ResolvedUnit:
     with st.container(border=True):
         st.subheader(title)
-        line_ids = list(data.lines)
+        civilization_id = st.selectbox(
+            "Civilization",
+            data.civilization_ids,
+            format_func=data.civilization_name,
+            key=f"{side}_civilization",
+        )
+        line_ids = list(data.line_ids_for(civilization_id))
         line_id = st.selectbox(
             "Unit line",
             line_ids,
-            index=default_index,
+            index=min(default_index, len(line_ids) - 1),
             format_func=lambda item: f"{data.lines[item].building} | {data.lines[item].name}",
             key=f"{side}_line",
         )
         line = data.lines[line_id]
-        tier_ids = [tier.id for tier in line.tiers]
+        tier_ids = list(data.tier_ids_for(civilization_id, line_id))
         tier_by_id = {tier.id: tier for tier in line.tiers}
         tier_id = st.radio(
             "Unit tier",
             tier_ids,
             format_func=lambda item: tier_by_id[item].name,
-            key=f"{side}_{line_id}_tier",
+            key=f"{side}_{civilization_id}_{line_id}_tier",
         )
         selected_tier = tier_by_id[tier_id]
         st.caption(f"{selected_tier.age} | {line.building}")
 
-        upgrades = data.upgrades_for(line_id)
+        upgrades = data.upgrades_for(line_id, civilization_id)
         selected_upgrades: list[str] = []
         st.markdown("##### Research")
         if upgrades:
             for upgrade in upgrades:
                 if st.checkbox(
                     upgrade.name,
-                    key=f"{side}_{line_id}_{upgrade.id}",
+                    key=f"{side}_{civilization_id}_{line_id}_{upgrade.id}",
                     help=upgrade_effect_text(upgrade),
                 ):
                     selected_upgrades.append(upgrade.id)
         else:
-            st.caption("No result-affecting generic research in this MVP.")
+            st.caption("No result-affecting research for this civ and unit in this dataset.")
 
-    return resolve_unit(line_id, tier_id, selected_upgrades, dataset=data)
+    return resolve_civilization_unit(civilization_id, line_id, tier_id, selected_upgrades, dataset=data)
 
 
 def effective_card(unit: ResolvedUnit) -> None:
     attack_type = unit.main_attack_type.title()
     upgrades = ", ".join(unit.upgrade_names) if unit.upgrade_names else "No research"
+    bonuses = ", ".join(unit.bonus_descriptions) if unit.bonus_descriptions else "No passive combat bonus"
     st.markdown(
         f"""
         <div class="duel-card">
           <div class="name">{html.escape(unit.name)}</div>
-          <div class="subtle">{html.escape(unit.age)} | {html.escape(upgrades)}</div>
+          <div class="subtle">{html.escape(unit.civilization_name)} | {html.escape(unit.age)} | {html.escape(upgrades)}</div>
+          <div class="subtle">Bonuses: {html.escape(bonuses)}</div>
           <br>
           <span class="stat">{format_number(unit.main_attack)}</span>
           <span class="label"> {attack_type} attack</span><br>
@@ -206,7 +214,7 @@ def breakdown(result: DamageResult) -> None:
 data = dataset()
 st.title("AoE2 Damage Lab")
 st.markdown(
-    f'<p class="subtle">Generic Definitive Edition combat | dataset snapshot {data.snapshot_date}</p>',
+    f'<p class="subtle">Civilization-aware Definitive Edition combat | dataset snapshot {data.snapshot_date}</p>',
     unsafe_allow_html=True,
 )
 
@@ -243,5 +251,6 @@ with center_column:
             breakdown(right_to_left)
     st.caption(
         "Successful primary hits at equal elevation. Accuracy, extra projectiles, splash, "
-        "civilization effects, and research costs are excluded."
+        "reload speed, range, and research costs are excluded. Passive damage-relevant "
+        "civilization bonuses in the dataset are applied."
     )

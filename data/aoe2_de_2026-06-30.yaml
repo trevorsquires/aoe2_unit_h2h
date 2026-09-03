@@ -2,11 +2,18 @@ schema_version: 1
 metadata:
   game: "Age of Empires II: Definitive Edition"
   snapshot_date: "2026-06-30"
-  notes: "Generic stats only. Primary-hit calculations exclude civilization bonuses, terrain, accuracy, extra projectiles, splash, and garrison effects."
+  notes: "Civilization-specific unit and technology access uses aoe2techtree.net. Primary-hit calculations include configured passive combat bonuses, but exclude terrain, accuracy, extra projectiles, splash, reload speed, range, and garrison effects."
 
 # Attack and armor keys are semantic armor classes. Missing armor classes resolve
 # to the engine default of 1000, so bonuses apply only to listed defender classes.
 unit_lines:
+  - id: villager
+    name: Villager
+    building: Town Center
+    source: https://ageofempires.fandom.com/wiki/Villager_(Age_of_Empires_II)
+    tiers:
+      - {id: villager, name: Villager, age: Dark Age, stats: {hp: 25, attacks: {melee: 3, pierce: 0, stone_defense: 6, heavy_siege: 6, all_buildings: 3}, armors: {melee: 0, pierce: 0, infantry: 0, civilian: 0}, costs: {food: 50}}}
+
   - id: militia
     name: Militia line
     building: Barracks
@@ -18,14 +25,24 @@ unit_lines:
       - {id: two_handed_swordsman, name: Two-Handed Swordsman, age: Imperial Age, stats: {hp: 60, attacks: {melee: 12, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
       - {id: champion, name: Champion, age: Imperial Age, stats: {hp: 70, attacks: {melee: 13, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
 
+  - id: champi
+    name: Champi line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Champi_Warrior
+    tiers:
+      - {id: champi_scout, name: Champi Scout, age: Dark Age, stats: {hp: 35, attacks: {melee: 3, pierce: 0, cavalry: 1, camel: 1, shock_infantry: 3, siege: 2}, armors: {melee: 0, pierce: 2, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: champi_runner, name: Champi Runner, age: Feudal Age, stats: {hp: 40, attacks: {melee: 5, pierce: 0, shock_infantry: 1, siege: 2}, armors: {melee: 0, pierce: 2, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: champi_warrior, name: Champi Warrior, age: Castle Age, stats: {hp: 55, attacks: {melee: 9, pierce: 0, shock_infantry: 1, siege: 3, standard_buildings: 2}, armors: {melee: 0, pierce: 3, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: elite_champi_warrior, name: Elite Champi Warrior, age: Imperial Age, stats: {hp: 65, attacks: {melee: 11, pierce: 0, shock_infantry: 1, siege: 3, standard_buildings: 3}, armors: {melee: 0, pierce: 4, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+
   - id: spearman
     name: Spearman line
     building: Barracks
     source: https://ageofempires.fandom.com/wiki/Spearman_(Age_of_Empires_II)
     tiers:
-      - {id: spearman, name: Spearman, age: Feudal Age, stats: {hp: 45, attacks: {melee: 3, pierce: 0, cavalry: 15, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
-      - {id: pikeman, name: Pikeman, age: Castle Age, stats: {hp: 55, attacks: {melee: 4, pierce: 0, cavalry: 22, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
-      - {id: halberdier, name: Halberdier, age: Imperial Age, stats: {hp: 60, attacks: {melee: 6, pierce: 0, cavalry: 32, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: spearman, name: Spearman, age: Feudal Age, stats: {hp: 45, attacks: {melee: 3, pierce: 0, cavalry: 15, war_elephant: 15, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: pikeman, name: Pikeman, age: Castle Age, stats: {hp: 55, attacks: {melee: 4, pierce: 0, cavalry: 22, war_elephant: 25, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: halberdier, name: Halberdier, age: Imperial Age, stats: {hp: 60, attacks: {melee: 6, pierce: 0, cavalry: 32, war_elephant: 28, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
 
   - id: archer
     name: Archer line
@@ -43,6 +60,7 @@ unit_lines:
     tiers:
       - {id: skirmisher, name: Skirmisher, age: Feudal Age, stats: {hp: 30, attacks: {pierce: 2, archer: 3, spearman: 3, cavalry_archer: 0}, armors: {melee: 0, pierce: 3, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
       - {id: elite_skirmisher, name: Elite Skirmisher, age: Castle Age, stats: {hp: 35, attacks: {pierce: 3, archer: 4, spearman: 4, cavalry_archer: 2}, armors: {melee: 0, pierce: 4, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+      - {id: imperial_skirmisher, name: Imperial Skirmisher, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 4, archer: 5, spearman: 4, cavalry_archer: 3}, armors: {melee: 0, pierce: 5, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
 
   - id: cavalry_archer
     name: Cavalry Archer line
@@ -58,6 +76,14 @@ unit_lines:
     source: https://ageofempires.fandom.com/wiki/Hand_Cannoneer
     tiers:
       - {id: hand_cannoneer, name: Hand Cannoneer, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 17, infantry: 10, spearman: 1, ram: 2}, armors: {melee: 1, pierce: 0, archer: 0, gunpowder: 0}, costs: {food: 45, gold: 50}}}
+
+  - id: rattan_archer
+    name: Rattan Archer line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Rattan_Archer
+    tiers:
+      - {id: rattan_archer, name: Rattan Archer, age: Castle Age, stats: {hp: 40, attacks: {pierce: 6, spearman: 2}, armors: {melee: 0, pierce: 4, archer: 0}, costs: {wood: 50, gold: 45}}}
+      - {id: elite_rattan_archer, name: Elite Rattan Archer, age: Imperial Age, stats: {hp: 45, attacks: {pierce: 7, spearman: 2}, armors: {melee: 0, pierce: 6, archer: 0}, costs: {wood: 50, gold: 45}}}
 
   - id: scout_cavalry
     name: Scout Cavalry line
@@ -76,6 +102,85 @@ unit_lines:
       - {id: knight, name: Knight, age: Castle Age, stats: {hp: 100, attacks: {melee: 10, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
       - {id: cavalier, name: Cavalier, age: Imperial Age, stats: {hp: 120, attacks: {melee: 12, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
       - {id: paladin, name: Paladin, age: Imperial Age, stats: {hp: 160, attacks: {melee: 14, pierce: 0}, armors: {melee: 2, pierce: 3, cavalry: 0}, costs: {food: 60, gold: 75}}}
+
+  - id: camel_rider
+    name: Camel Rider line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Camel_Rider_(Age_of_Empires_II)
+    tiers:
+      - {id: camel_rider, name: Camel Rider, age: Castle Age, stats: {hp: 100, attacks: {melee: 6, pierce: 0, cavalry: 9, camel: 5, ship: 5}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+      - {id: heavy_camel_rider, name: Heavy Camel Rider, age: Imperial Age, stats: {hp: 120, attacks: {melee: 7, pierce: 0, cavalry: 18, camel: 9, ship: 9, mameluke: 7}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+
+  - id: imperial_camel_rider
+    name: Imperial Camel Rider
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Imperial_Camel_Rider
+    tiers:
+      - {id: imperial_camel_rider, name: Imperial Camel Rider, age: Imperial Age, stats: {hp: 140, attacks: {melee: 8, pierce: 0, cavalry: 18, camel: 9, ship: 9, mameluke: 7}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+
+  - id: battle_elephant
+    name: Battle Elephant line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Battle_Elephant
+    tiers:
+      - {id: battle_elephant, name: Battle Elephant, age: Castle Age, stats: {hp: 250, attacks: {melee: 12, pierce: 0, all_buildings: 4, stone_defense: 4}, armors: {melee: 1, pierce: 2, cavalry: 0, war_elephant: 0}, costs: {food: 100, gold: 70}}}
+      - {id: elite_battle_elephant, name: Elite Battle Elephant, age: Imperial Age, stats: {hp: 300, attacks: {melee: 14, pierce: 0, all_buildings: 7, stone_defense: 7}, armors: {melee: 1, pierce: 3, cavalry: 0, war_elephant: 0}, costs: {food: 100, gold: 70}}}
+
+  - id: steppe_lancer
+    name: Steppe Lancer line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Steppe_Lancer
+    tiers:
+      - {id: steppe_lancer, name: Steppe Lancer, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0}, armors: {melee: 0, pierce: 1, cavalry: 0}, costs: {food: 70, gold: 40}}}
+      - {id: elite_steppe_lancer, name: Elite Steppe Lancer, age: Imperial Age, stats: {hp: 80, attacks: {melee: 11, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 70, gold: 40}}}
+
+  - id: centurion
+    name: Centurion line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Centurion_(Age_of_Empires_II)
+    tiers:
+      - {id: centurion, name: Centurion, age: Castle Age, stats: {hp: 110, attacks: {melee: 13, pierce: 0}, armors: {melee: 2, pierce: 3, cavalry: 0}, costs: {food: 75, gold: 85}}}
+      - {id: elite_centurion, name: Elite Centurion, age: Imperial Age, stats: {hp: 155, attacks: {melee: 15, pierce: 0}, armors: {melee: 3, pierce: 3, cavalry: 0}, costs: {food: 75, gold: 85}}}
+
+  - id: tarkan
+    name: Tarkan line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Tarkan
+    tiers:
+      - {id: tarkan, name: Tarkan, age: Castle Age, stats: {hp: 100, attacks: {melee: 8, pierce: 0, stone_defense: 12, castles: 10, all_buildings: 8, walls_and_gates: 8}, armors: {melee: 1, pierce: 3, cavalry: 0}, costs: {food: 60, gold: 60}}}
+      - {id: elite_tarkan, name: Elite Tarkan, age: Imperial Age, stats: {hp: 150, attacks: {melee: 11, pierce: 0, stone_defense: 12, castles: 10, all_buildings: 10, walls_and_gates: 10}, armors: {melee: 1, pierce: 4, cavalry: 0}, costs: {food: 60, gold: 60}}}
+
+  - id: conquistador
+    name: Conquistador line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Conquistador_(Age_of_Empires_II)
+    tiers:
+      - {id: conquistador, name: Conquistador, age: Castle Age, stats: {hp: 55, attacks: {pierce: 16, ram: 4}, armors: {melee: 2, pierce: 1, archer: 0, cavalry_archer: 0, cavalry: 0, gunpowder: 0, unique_unit: 0}, costs: {food: 70, gold: 60}}}
+      - {id: elite_conquistador, name: Elite Conquistador, age: Imperial Age, stats: {hp: 70, attacks: {pierce: 19, ram: 6, all_buildings: 2}, armors: {melee: 2, pierce: 2, archer: 0, cavalry_archer: 0, cavalry: 0, gunpowder: 0, unique_unit: 0}, costs: {food: 70, gold: 60}}}
+
+  - id: huskarl
+    name: Huskarl line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Huskarl_(Age_of_Empires_II)
+    tiers:
+      - {id: huskarl, name: Huskarl, age: Castle Age, stats: {hp: 60, attacks: {melee: 10, pierce: 0, archer: 6, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 6, infantry: 0, unique_unit: 0}, costs: {food: 75, gold: 35}}}
+      - {id: elite_huskarl, name: Elite Huskarl, age: Imperial Age, stats: {hp: 70, attacks: {melee: 12, pierce: 0, archer: 10, shock_infantry: 3, standard_buildings: 3}, armors: {melee: 0, pierce: 8, infantry: 0, unique_unit: 0}, costs: {food: 75, gold: 35}}}
+
+  - id: ghulam
+    name: Ghulam line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Ghulam_(Age_of_Empires_II)
+    tiers:
+      - {id: ghulam, name: Ghulam, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0, archer: 5, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 3, infantry: 0, unique_unit: 0}, costs: {food: 30, gold: 45}}}
+      - {id: elite_ghulam, name: Elite Ghulam, age: Imperial Age, stats: {hp: 70, attacks: {melee: 11, pierce: 0, archer: 6, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 6, infantry: 0, unique_unit: 0}, costs: {food: 30, gold: 45}}}
+
+  - id: throwing_axeman
+    name: Throwing Axeman line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Throwing_Axeman_(Age_of_Empires_II)
+    tiers:
+      - {id: throwing_axeman, name: Throwing Axeman, age: Castle Age, stats: {hp: 60, attacks: {melee: 7, pierce: 0, shock_infantry: 1, standard_buildings: 1}, armors: {melee: 0, pierce: 0, infantry: 0}, costs: {food: 55, gold: 25}}}
+      - {id: elite_throwing_axeman, name: Elite Throwing Axeman, age: Imperial Age, stats: {hp: 70, attacks: {melee: 8, pierce: 0, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 1, pierce: 0, infantry: 0}, costs: {food: 55, gold: 25}}}
 
   - id: ram
     name: Ram line
@@ -100,8 +205,8 @@ unit_lines:
     building: Siege Workshop
     source: https://ageofempires.fandom.com/wiki/Scorpion_(Age_of_Empires_II)
     tiers:
-      - {id: scorpion, name: Scorpion, age: Castle Age, stats: {hp: 40, attacks: {melee: 0, pierce: 11, infantry: 1, ram: 1}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 75, gold: 75}}}
-      - {id: heavy_scorpion, name: Heavy Scorpion, age: Imperial Age, stats: {hp: 60, attacks: {melee: 0, pierce: 14, infantry: 2, ram: 2}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 75, gold: 75}}}
+      - {id: scorpion, name: Scorpion, age: Castle Age, stats: {hp: 40, attacks: {melee: 0, pierce: 11, infantry: 1, war_elephant: 6, ram: 1}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 75, gold: 75}}}
+      - {id: heavy_scorpion, name: Heavy Scorpion, age: Imperial Age, stats: {hp: 60, attacks: {melee: 0, pierce: 14, infantry: 2, war_elephant: 8, ram: 2}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 75, gold: 75}}}
 
   - id: bombard_cannon
     name: Bombard Cannon
@@ -111,22 +216,315 @@ unit_lines:
       - {id: bombard_cannon, name: Bombard Cannon, age: Imperial Age, stats: {hp: 80, attacks: {melee: 40, pierce: 0, siege: 20, heavy_siege: 40}, armors: {melee: 2, pierce: 5, siege: 0, gunpowder: 0}, costs: {wood: 225, gold: 225}}}
 
 upgrades:
-  - {id: forging, name: Forging, age: Feudal Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 1}}, source: https://ageofempires.fandom.com/wiki/Forging}
-  - {id: iron_casting, name: Iron Casting, age: Castle Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 1}}, source: https://ageofempires.fandom.com/wiki/Iron_Casting}
-  - {id: blast_furnace, name: Blast Furnace, age: Imperial Age, applies_to: [militia, spearman, scout_cavalry, knight], modifiers: {attacks: {melee: 2}}, source: https://ageofempires.fandom.com/wiki/Blast_Furnace}
-  - {id: fletching, name: Fletching, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Fletching}
-  - {id: bodkin_arrow, name: Bodkin Arrow, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Bodkin_Arrow}
-  - {id: bracer, name: Bracer, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Bracer}
-  - {id: chemistry, name: Chemistry, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, scorpion], modifiers: {attacks: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chemistry_(Age_of_Empires_II)}
-  - {id: scale_mail, name: Scale Mail Armor, age: Feudal Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Scale_Mail_Armor}
-  - {id: chain_mail, name: Chain Mail Armor, age: Castle Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chain_Mail_Armor}
-  - {id: plate_mail, name: Plate Mail Armor, age: Imperial Age, applies_to: [militia, spearman], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Plate_Mail_Armor}
-  - {id: gambesons, name: Gambesons, age: Castle Age, applies_to: [militia], modifiers: {armors: {pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Gambesons}
-  - {id: padded_archer, name: Padded Archer Armor, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Padded_Archer_Armor}
-  - {id: leather_archer, name: Leather Archer Armor, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Leather_Archer_Armor}
-  - {id: ring_archer, name: Ring Archer Armor, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Ring_Archer_Armor}
-  - {id: scale_barding, name: Scale Barding Armor, age: Feudal Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Scale_Barding_Armor}
-  - {id: chain_barding, name: Chain Barding Armor, age: Castle Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://ageofempires.fandom.com/wiki/Chain_Barding_Armor}
-  - {id: plate_barding, name: Plate Barding Armor, age: Imperial Age, applies_to: [scout_cavalry, knight], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Plate_Barding_Armor}
-  - {id: bloodlines, name: Bloodlines, age: Feudal Age, applies_to: [scout_cavalry, knight, cavalry_archer], modifiers: {hp: 20}, source: https://ageofempires.fandom.com/wiki/Bloodlines}
-  - {id: parthian_tactics, name: Parthian Tactics, age: Imperial Age, applies_to: [cavalry_archer], modifiers: {attacks: {spearman: 2}, armors: {melee: 1, pierce: 2}}, source: https://ageofempires.fandom.com/wiki/Parthian_Tactics}
+  - {id: forging, name: Forging, age: Feudal Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman], modifiers: {attacks: {melee: 1}}, source: https://aoe2techtree.net/}
+  - {id: iron_casting, name: Iron Casting, age: Castle Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman], modifiers: {attacks: {melee: 1}}, source: https://aoe2techtree.net/}
+  - {id: blast_furnace, name: Blast Furnace, age: Imperial Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman], modifiers: {attacks: {melee: 2}}, source: https://aoe2techtree.net/}
+  - {id: fletching, name: Fletching, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: bodkin_arrow, name: Bodkin Arrow, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: bracer, name: Bracer, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chemistry, name: Chemistry, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, scorpion, rattan_archer], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: scale_mail, name: Scale Mail Armor, age: Feudal Age, applies_to: [militia, champi, spearman, huskarl, ghulam, throwing_axeman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chain_mail, name: Chain Mail Armor, age: Castle Age, applies_to: [militia, champi, spearman, huskarl, ghulam, throwing_axeman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: plate_mail, name: Plate Mail Armor, age: Imperial Age, applies_to: [militia, champi, spearman, throwing_axeman], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: gambesons, name: Gambesons, age: Castle Age, applies_to: [militia], modifiers: {armors: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: loom, name: Loom, age: Dark Age, applies_to: [villager], modifiers: {hp: 15, armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: padded_archer, name: Padded Archer Armor, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: leather_archer, name: Leather Archer Armor, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: ring_archer, name: Ring Archer Armor, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: scale_barding, name: Scale Barding Armor, age: Feudal Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chain_barding, name: Chain Barding Armor, age: Castle Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: plate_barding, name: Plate Barding Armor, age: Imperial Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: bloodlines, name: Bloodlines, age: Feudal Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, cavalry_archer, conquistador, centurion, tarkan], modifiers: {hp: 20}, source: https://aoe2techtree.net/}
+  - {id: parthian_tactics, name: Parthian Tactics, age: Imperial Age, applies_to: [cavalry_archer], modifiers: {attacks: {spearman: 2}, armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+
+civilizations:
+  - id: franks
+    name: Franks
+    source: "https://aoe2techtree.net/#Franks"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier, paladin]
+      throwing_axeman: [throwing_axeman, elite_throwing_axeman]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding]
+    bonuses:
+      - id: franks_mounted_hp
+        description: "Mounted units have +20% hit points starting in the Feudal Age."
+        applies_to: [scout_cavalry, knight]
+        modifiers: {hp_multiplier: 1.2}
+        source: "https://aoe2techtree.net/#Franks"
+
+  - id: goths
+    name: Goths
+    source: "https://aoe2techtree.net/#Goths"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      huskarl: [huskarl, elite_huskarl]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, bloodlines]
+    bonuses:
+      - id: goths_feudal_infantry_building_attack
+        description: "Infantry have +1 attack against Standard Buildings in the Feudal Age."
+        applies_to_tiers: [man_at_arms, spearman]
+        modifiers: {attacks: {standard_buildings: 1}}
+        source: "https://aoe2techtree.net/#Goths"
+      - id: goths_castle_infantry_building_attack
+        description: "Infantry have +2 attack against Standard Buildings in the Castle Age."
+        applies_to_tiers: [long_swordsman, pikeman, huskarl]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: "https://aoe2techtree.net/#Goths"
+      - id: goths_imperial_infantry_building_attack
+        description: "Infantry have +3 attack against Standard Buildings in the Imperial Age."
+        applies_to_tiers: [two_handed_swordsman, champion, halberdier, elite_huskarl]
+        modifiers: {attacks: {standard_buildings: 3}}
+        source: "https://aoe2techtree.net/#Goths"
+
+  - id: hindustanis
+    name: Hindustanis
+    source: "https://aoe2techtree.net/#Hindustanis"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      camel_rider: [camel_rider, heavy_camel_rider]
+      imperial_camel_rider: [imperial_camel_rider]
+      ghulam: [ghulam, elite_ghulam]
+      ram: [battering_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: hindustanis_gunpowder_armor
+        description: "Gunpowder units have +1/+1 armor."
+        applies_to: [hand_cannoneer, bombard_cannon]
+        modifiers: {armors: {melee: 1, pierce: 1}}
+        source: "https://aoe2techtree.net/#Hindustanis"
+      - id: hindustanis_camel_building_attack
+        description: "Camel units and light cavalry units have +2 attack against Standard Buildings."
+        applies_to: [camel_rider, imperial_camel_rider, scout_cavalry]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: "https://aoe2techtree.net/#Hindustanis"
+
+  - id: vietnamese
+    name: Vietnamese
+    source: "https://aoe2techtree.net/#Vietnamese"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher, imperial_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      battle_elephant: [battle_elephant, elite_battle_elephant]
+      rattan_archer: [rattan_archer, elite_rattan_archer]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: vietnamese_archery_range_hp
+        description: "Archery Range units have +20% hit points."
+        applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer]
+        modifiers: {hp_multiplier: 1.2}
+        source: "https://aoe2techtree.net/#Vietnamese"
+
+  - id: spanish
+    name: Spanish
+    source: "https://aoe2techtree.net/#Spanish"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier, paladin]
+      conquistador: [conquistador, elite_conquistador]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses: []
+
+  - id: huns
+    name: Huns
+    source: "https://aoe2techtree.net/#Huns"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier, paladin]
+      tarkan: [tarkan, elite_tarkan]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel]
+      scorpion: [scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding, bloodlines, parthian_tactics]
+    bonuses: []
+
+  - id: romans
+    name: Romans
+    source: "https://aoe2techtree.net/#Romans"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      centurion: [centurion, elite_centurion]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses: []
+
+  - id: bohemians
+    name: Bohemians
+    source: "https://aoe2techtree.net/#Bohemians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding]
+    bonuses:
+      - id: bohemians_spearman_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [spearman]
+        modifiers: {attacks: {cavalry: 3.75, war_elephant: 3.75}}
+        source: "https://aoe2techtree.net/#Bohemians"
+      - id: bohemians_pikeman_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [pikeman]
+        modifiers: {attacks: {cavalry: 5.5, war_elephant: 6.25}}
+        source: "https://aoe2techtree.net/#Bohemians"
+      - id: bohemians_halberdier_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [halberdier]
+        modifiers: {attacks: {cavalry: 8, war_elephant: 7}}
+        source: "https://aoe2techtree.net/#Bohemians"
+
+  - id: ethiopians
+    name: Ethiopians
+    source: "https://aoe2techtree.net/#Ethiopians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      camel_rider: [camel_rider, heavy_camel_rider]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager, siege_onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding]
+    bonuses: []
+
+  - id: bulgarians
+    name: Bulgarians
+    source: "https://aoe2techtree.net/#Bulgarians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager, siege_onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding, bloodlines, parthian_tactics]
+    bonuses: []
+
+  - id: britons
+    name: Britons
+    source: "https://aoe2techtree.net/#Britons"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding]
+    bonuses: []
+
+  - id: bengalis
+    name: Bengalis
+    source: "https://aoe2techtree.net/#Bengalis"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      battle_elephant: [battle_elephant, elite_battle_elephant]
+      ram: [battering_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: bengalis_cavalry_skirmisher_attack
+        description: "Melee cavalry have +2 attack against Skirmishers."
+        applies_to: [scout_cavalry, battle_elephant]
+        modifiers: {attacks: {skirmisher: 2}}
+        source: "https://aoe2techtree.net/#Bengalis"

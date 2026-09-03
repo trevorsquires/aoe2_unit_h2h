@@ -1,0 +1,448 @@
+schema_version: 1
+metadata:
+  game: "Age of Empires II: Definitive Edition"
+  snapshot_date: "2026-07-12"
+  notes: "Phase 0 late-game composition dataset. Covers Franks, Vietnamese, and Hindustanis; excludes monks, siege, buildings, water units, and economy-only technologies."
+
+unit_profiles:
+  - id: champion
+    line_id: militia
+    tier_id: champion
+    range: 0
+    minimum_range: 0
+    speed: 0.9
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [infantry, foot, melee]
+    source: https://ageofempires.fandom.com/wiki/Champion_(Age_of_Empires_II)
+
+  - id: pikeman
+    line_id: spearman
+    tier_id: pikeman
+    range: 0
+    minimum_range: 0
+    speed: 1.0
+    reload_time: 3.0
+    accuracy: 1.0
+    population: 1
+    tags: [infantry, foot, melee, spearman]
+    source: https://ageofempires.fandom.com/wiki/Pikeman
+
+  - id: halberdier
+    line_id: spearman
+    tier_id: halberdier
+    range: 0
+    minimum_range: 0
+    speed: 1.0
+    reload_time: 3.0
+    accuracy: 1.0
+    population: 1
+    tags: [infantry, foot, melee, spearman]
+    source: https://ageofempires.fandom.com/wiki/Halberdier_(Age_of_Empires_II)
+
+  - id: crossbowman
+    line_id: archer
+    tier_id: crossbowman
+    range: 5
+    minimum_range: 0
+    speed: 0.96
+    reload_time: 2.0
+    accuracy: 0.85
+    population: 1
+    tags: [archer, foot, ranged]
+    source: https://ageofempires.fandom.com/wiki/Crossbowman_(Age_of_Empires_II)
+
+  - id: arbalester
+    line_id: archer
+    tier_id: arbalester
+    range: 5
+    minimum_range: 0
+    speed: 0.96
+    reload_time: 2.0
+    accuracy: 0.9
+    population: 1
+    tags: [archer, foot, ranged]
+    source: https://ageofempires.fandom.com/wiki/Arbalester
+
+  - id: elite_skirmisher
+    line_id: skirmisher
+    tier_id: elite_skirmisher
+    range: 5
+    minimum_range: 1
+    speed: 0.96
+    reload_time: 3.0
+    accuracy: 0.9
+    population: 1
+    tags: [archer, foot, ranged, skirmisher]
+    source: https://ageofempires.fandom.com/wiki/Elite_Skirmisher
+
+  - id: imperial_skirmisher
+    line_id: skirmisher
+    tier_id: imperial_skirmisher
+    range: 5
+    minimum_range: 1
+    speed: 0.96
+    reload_time: 3.0
+    accuracy: 0.9
+    population: 1
+    tags: [archer, foot, ranged, skirmisher]
+    source: https://ageofempires.fandom.com/wiki/Imperial_Skirmisher
+
+  - id: heavy_cavalry_archer
+    line_id: cavalry_archer
+    tier_id: heavy_cavalry_archer
+    range: 4
+    minimum_range: 0
+    speed: 1.4
+    reload_time: 2.0
+    accuracy: 0.5
+    population: 1
+    tags: [archer, mounted, ranged, cavalry_archer]
+    source: https://ageofempires.fandom.com/wiki/Heavy_Cavalry_Archer_(Age_of_Empires_II)
+
+  - id: hand_cannoneer
+    line_id: hand_cannoneer
+    tier_id: hand_cannoneer
+    range: 7
+    minimum_range: 0
+    speed: 0.96
+    reload_time: 3.45
+    accuracy: 0.65
+    population: 1
+    tags: [gunpowder, foot, ranged]
+    source: https://ageofempires.fandom.com/wiki/Hand_Cannoneer
+
+  - id: light_cavalry
+    line_id: scout_cavalry
+    tier_id: light_cavalry
+    range: 0
+    minimum_range: 0
+    speed: 1.5
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [cavalry, mounted, melee, light_cavalry]
+    source: https://ageofempires.fandom.com/wiki/Light_Cavalry_(Age_of_Empires_II)
+
+  - id: hussar
+    line_id: scout_cavalry
+    tier_id: hussar
+    range: 0
+    minimum_range: 0
+    speed: 1.5
+    reload_time: 1.9
+    accuracy: 1.0
+    population: 1
+    tags: [cavalry, mounted, melee, light_cavalry]
+    source: https://ageofempires.fandom.com/wiki/Hussar_(Age_of_Empires_II)
+
+  - id: cavalier
+    line_id: knight
+    tier_id: cavalier
+    range: 0
+    minimum_range: 0
+    speed: 1.35
+    reload_time: 1.8
+    accuracy: 1.0
+    population: 1
+    tags: [cavalry, mounted, melee, knight]
+    source: https://ageofempires.fandom.com/wiki/Cavalier_(Age_of_Empires_II)
+
+  - id: paladin
+    line_id: knight
+    tier_id: paladin
+    range: 0
+    minimum_range: 0
+    speed: 1.35
+    reload_time: 1.9
+    accuracy: 1.0
+    population: 1
+    tags: [cavalry, mounted, melee, knight]
+    source: https://ageofempires.fandom.com/wiki/Paladin_(Age_of_Empires_II)
+
+  - id: imperial_camel_rider
+    line_id: imperial_camel_rider
+    tier_id: imperial_camel_rider
+    range: 0
+    minimum_range: 0
+    speed: 1.45
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [camel, mounted, melee]
+    source: https://ageofempires.fandom.com/wiki/Imperial_Camel_Rider
+
+  - id: elite_battle_elephant
+    line_id: battle_elephant
+    tier_id: elite_battle_elephant
+    range: 0
+    minimum_range: 0
+    speed: 0.85
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [cavalry, mounted, melee, elephant]
+    source: https://ageofempires.fandom.com/wiki/Elite_Battle_Elephant
+
+  - id: elite_throwing_axeman
+    line_id: throwing_axeman
+    tier_id: elite_throwing_axeman
+    range: 4
+    minimum_range: 0
+    speed: 0.9
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [infantry, foot, ranged, unique_unit]
+    source: https://ageofempires.fandom.com/wiki/Elite_Throwing_Axeman
+
+  - id: elite_ghulam
+    line_id: ghulam
+    tier_id: elite_ghulam
+    range: 0
+    minimum_range: 0
+    speed: 1.2
+    reload_time: 2.0
+    accuracy: 1.0
+    population: 1
+    tags: [infantry, foot, melee, unique_unit]
+    source: https://ageofempires.fandom.com/wiki/Ghulam_(Age_of_Empires_II)
+
+  - id: elite_rattan_archer
+    line_id: rattan_archer
+    tier_id: elite_rattan_archer
+    range: 5
+    minimum_range: 0
+    speed: 0.96
+    reload_time: 2.0
+    accuracy: 0.9
+    population: 1
+    tags: [archer, foot, ranged, unique_unit]
+    source: https://ageofempires.fandom.com/wiki/Elite_Rattan_Archer
+
+technology_effects:
+  - id: fletching_range
+    technology_id: fletching
+    name: Fletching range
+    applies_to_tags: [archer, ranged]
+    modifiers: {range: 1}
+    source: https://ageofempires.fandom.com/wiki/Fletching
+
+  - id: bodkin_arrow_range
+    technology_id: bodkin_arrow
+    name: Bodkin Arrow range
+    applies_to_tags: [archer, ranged]
+    modifiers: {range: 1}
+    source: https://ageofempires.fandom.com/wiki/Bodkin_Arrow
+
+  - id: bracer_range
+    technology_id: bracer
+    name: Bracer range
+    applies_to_tags: [archer, ranged]
+    modifiers: {range: 1}
+    source: https://ageofempires.fandom.com/wiki/Bracer
+
+  - id: husbandry_speed
+    technology_id: husbandry
+    name: Husbandry
+    applies_to_tags: [mounted]
+    modifiers: {speed_multiplier: 1.1}
+    source: https://ageofempires.fandom.com/wiki/Husbandry
+
+  - id: squires_speed
+    technology_id: squires
+    name: Squires
+    applies_to_tags: [infantry, foot]
+    modifiers: {speed_multiplier: 1.1}
+    source: https://ageofempires.fandom.com/wiki/Squires
+
+  - id: thumb_ring_accuracy
+    technology_id: thumb_ring
+    name: Thumb Ring
+    applies_to_unit_profiles: [arbalester, crossbowman, heavy_cavalry_archer, elite_rattan_archer]
+    modifiers: {accuracy: 1.0}
+    source: https://ageofempires.fandom.com/wiki/Thumb_Ring
+
+  - id: bearded_axe_range
+    technology_id: bearded_axe
+    name: Bearded Axe
+    applies_to_unit_profiles: [elite_throwing_axeman]
+    modifiers: {range: 2}
+    source: https://ageofempires.fandom.com/wiki/Bearded_Axe
+
+  - id: shatagni_range
+    technology_id: shatagni
+    name: Shatagni
+    applies_to_unit_profiles: [hand_cannoneer]
+    modifiers: {range: 2}
+    source: https://ageofempires.fandom.com/wiki/Shatagni
+
+  - id: chatras_hp
+    technology_id: chatras
+    name: Chatras
+    applies_to_unit_profiles: [elite_battle_elephant]
+    modifiers: {hp: 100}
+    source: https://ageofempires.fandom.com/wiki/Chatras
+
+civilizations:
+  - id: franks
+    name: Franks
+    focus: cavalry
+    unit_profiles:
+      - champion
+      - pikeman
+      - crossbowman
+      - elite_skirmisher
+      - hand_cannoneer
+      - light_cavalry
+      - paladin
+      - elite_throwing_axeman
+    technologies:
+      - forging
+      - iron_casting
+      - blast_furnace
+      - fletching
+      - bodkin_arrow
+      - chemistry
+      - scale_mail
+      - chain_mail
+      - plate_mail
+      - padded_archer
+      - leather_archer
+      - ring_archer
+      - scale_barding
+      - chain_barding
+      - plate_barding
+      - husbandry
+      - bearded_axe
+    missing_relevant_technologies:
+      - arbalester
+      - bracer
+      - bloodlines
+      - halberdier
+      - thumb_ring
+    bonuses:
+      - id: franks_mounted_hp
+        description: "Mounted units have +20% hit points starting in the Feudal Age."
+        applies_to_tags: [mounted]
+        modifiers: {hp_multiplier: 1.2}
+        source: https://ageofempires.fandom.com/wiki/Civilization_(Age_of_Empires_II)
+    source: https://ageofempires.fandom.com/wiki/Franks_(Age_of_Empires_II)
+
+  - id: vietnamese
+    name: Vietnamese
+    focus: archers
+    unit_profiles:
+      - champion
+      - halberdier
+      - arbalester
+      - imperial_skirmisher
+      - heavy_cavalry_archer
+      - hand_cannoneer
+      - light_cavalry
+      - cavalier
+      - elite_battle_elephant
+      - elite_rattan_archer
+    technologies:
+      - forging
+      - iron_casting
+      - fletching
+      - bodkin_arrow
+      - bracer
+      - chemistry
+      - scale_mail
+      - chain_mail
+      - plate_mail
+      - padded_archer
+      - leather_archer
+      - ring_archer
+      - scale_barding
+      - chain_barding
+      - plate_barding
+      - bloodlines
+      - husbandry
+      - thumb_ring
+      - chatras
+    missing_relevant_technologies:
+      - blast_furnace
+      - gambesons
+      - hussar
+      - paladin
+      - parthian_tactics
+    bonuses:
+      - id: vietnamese_archery_range_hp
+        description: "Archery Range units have +20% hit points."
+        applies_to_tags: [archer]
+        modifiers: {hp_multiplier: 1.2}
+        source: https://ageofempires.fandom.com/wiki/Vietnamese
+      - id: vietnamese_imperial_skirmisher
+        description: "Imperial Skirmisher upgrade is available at the Archery Range."
+        applies_to_unit_profiles: [imperial_skirmisher]
+        modifiers: {}
+        source: https://ageofempires.fandom.com/wiki/Vietnamese
+    source: https://ageofempires.fandom.com/wiki/Vietnamese
+
+  - id: hindustanis
+    name: Hindustanis
+    focus: camels and gunpowder
+    unit_profiles:
+      - champion
+      - pikeman
+      - crossbowman
+      - elite_skirmisher
+      - heavy_cavalry_archer
+      - hand_cannoneer
+      - hussar
+      - imperial_camel_rider
+      - elite_ghulam
+    technologies:
+      - forging
+      - iron_casting
+      - blast_furnace
+      - fletching
+      - bodkin_arrow
+      - bracer
+      - chemistry
+      - scale_mail
+      - chain_mail
+      - padded_archer
+      - leather_archer
+      - ring_archer
+      - scale_barding
+      - chain_barding
+      - plate_barding
+      - bloodlines
+      - husbandry
+      - squires
+      - thumb_ring
+      - shatagni
+    missing_relevant_technologies:
+      - arbalester
+      - gambesons
+      - halberdier
+      - paladin
+      - parthian_tactics
+      - plate_mail
+    bonuses:
+      - id: hindustanis_camel_attack_speed
+        description: "Camel Riders attack 20% faster."
+        applies_to_tags: [camel]
+        modifiers: {reload_time_multiplier: 0.8333333333333334}
+        source: https://ageofempires.fandom.com/wiki/Hindustanis
+      - id: hindustanis_gunpowder_armor
+        description: "Gunpowder units have +1/+1 armor."
+        applies_to_tags: [gunpowder]
+        modifiers: {armors: {melee: 1, pierce: 1}}
+        source: https://ageofempires.fandom.com/wiki/Hindustanis
+      - id: hindustanis_camel_building_attack
+        description: "Camel units have +2 attack against Standard Buildings."
+        applies_to_tags: [camel]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: https://ageofempires.fandom.com/wiki/Hindustanis
+      - id: hindustanis_light_cavalry_building_attack
+        description: "Light cavalry units have +2 attack against Standard Buildings."
+        applies_to_tags: [light_cavalry]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: https://ageofempires.fandom.com/wiki/Hindustanis
+    source: https://ageofempires.fandom.com/wiki/Hindustanis

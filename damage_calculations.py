@@ -78,6 +78,29 @@ class Upgrade:
 
 
 @dataclass(frozen=True)
+class CivilizationBonus:
+    id: str
+    description: str
+    applies_to: frozenset[str]
+    applies_to_tiers: frozenset[str]
+    hp: float
+    hp_multiplier: float
+    attacks: Mapping[str, float]
+    armors: Mapping[str, float]
+    source: str
+
+
+@dataclass(frozen=True)
+class CombatCivilization:
+    id: str
+    name: str
+    available_tiers: Mapping[str, tuple[str, ...]]
+    technology_ids: frozenset[str]
+    bonuses: tuple[CivilizationBonus, ...]
+    source: str
+
+
+@dataclass(frozen=True)
 class CombatDataset:
     schema_version: int
     game: str
@@ -85,11 +108,51 @@ class CombatDataset:
     notes: str
     lines: Mapping[str, UnitLine]
     upgrades: Mapping[str, Upgrade]
+    civilizations: Mapping[str, CombatCivilization]
 
-    def upgrades_for(self, line_id: str) -> tuple[Upgrade, ...]:
+    def upgrades_for(self, line_id: str, civilization_id: str = "generic") -> tuple[Upgrade, ...]:
         if line_id not in self.lines:
             raise KeyError(f"Unknown unit line: {line_id}")
-        return tuple(upgrade for upgrade in self.upgrades.values() if line_id in upgrade.applies_to)
+        if civilization_id == "generic":
+            return tuple(upgrade for upgrade in self.upgrades.values() if line_id in upgrade.applies_to)
+        civilization = self.civilization(civilization_id)
+        return tuple(
+            upgrade
+            for upgrade in self.upgrades.values()
+            if upgrade.id in civilization.technology_ids and line_id in upgrade.applies_to
+        )
+
+    @property
+    def civilization_ids(self) -> tuple[str, ...]:
+        return ("generic", *self.civilizations.keys())
+
+    def civilization_name(self, civilization_id: str) -> str:
+        if civilization_id == "generic":
+            return "Generic Civ"
+        return self.civilization(civilization_id).name
+
+    def civilization(self, civilization_id: str) -> CombatCivilization:
+        try:
+            return self.civilizations[civilization_id]
+        except KeyError as exc:
+            raise KeyError(f"Unknown civilization: {civilization_id}") from exc
+
+    def line_ids_for(self, civilization_id: str) -> tuple[str, ...]:
+        if civilization_id == "generic":
+            return tuple(self.lines)
+        civilization = self.civilization(civilization_id)
+        return tuple(line_id for line_id in self.lines if line_id in civilization.available_tiers)
+
+    def tier_ids_for(self, civilization_id: str, line_id: str) -> tuple[str, ...]:
+        if line_id not in self.lines:
+            raise KeyError(f"Unknown unit line: {line_id}")
+        if civilization_id == "generic":
+            return tuple(tier.id for tier in self.lines[line_id].tiers)
+        civilization = self.civilization(civilization_id)
+        try:
+            return civilization.available_tiers[line_id]
+        except KeyError as exc:
+            raise KeyError(f"{civilization.name} cannot field {line_id}") from exc
 
 
 @dataclass(frozen=True)
@@ -106,6 +169,10 @@ class ResolvedUnit:
     costs: ResourceCost
     upgrade_ids: tuple[str, ...]
     upgrade_names: tuple[str, ...]
+    civilization_id: str = "generic"
+    civilization_name: str = "Generic Civ"
+    bonus_ids: tuple[str, ...] = ()
+    bonus_descriptions: tuple[str, ...] = ()
 
     @property
     def melee_armor(self) -> float:
@@ -172,6 +239,12 @@ def _parse_costs(raw: Any, context: str) -> ResourceCost:
     return cost
 
 
+def _parse_optional_mapping(raw: Any, context: str) -> Mapping[str, float]:
+    if raw is None:
+        return MappingProxyType({})
+    return _mapping(raw, context)
+
+
 def _required_text(raw: Mapping[str, Any], key: str, context: str) -> str:
     value = raw.get(key)
     if not isinstance(value, str) or not value.strip():
@@ -180,8 +253,12 @@ def _required_text(raw: Mapping[str, Any], key: str, context: str) -> str:
 
 
 def _validate_source(source: str, context: str) -> None:
-    if not source.startswith("https://ageofempires.fandom.com/wiki/"):
-        raise DataValidationError(f"{context}.source must be an Age of Empires Wiki URL")
+    allowed_prefixes = (
+        "https://ageofempires.fandom.com/wiki/",
+        "https://aoe2techtree.net/",
+    )
+    if not source.startswith(allowed_prefixes):
+        raise DataValidationError(f"{context}.source must be an Age of Empires Wiki or aoe2techtree URL")
 
 
 def _parse_stats(raw: Any, context: str) -> UnitStats:
@@ -298,6 +375,8 @@ def load_dataset(path: str | Path = DEFAULT_DATA_PATH) -> CombatDataset:
             source=source,
         )
 
+    civilizations = _parse_civilizations(raw.get("civilizations", []), lines, upgrades)
+
     return CombatDataset(
         schema_version=1,
         game=game,
@@ -305,7 +384,130 @@ def load_dataset(path: str | Path = DEFAULT_DATA_PATH) -> CombatDataset:
         notes=notes,
         lines=MappingProxyType(lines),
         upgrades=MappingProxyType(upgrades),
+        civilizations=MappingProxyType(civilizations),
     )
+
+
+def _parse_bonus(raw: Any, context: str, lines: Mapping[str, UnitLine]) -> CivilizationBonus:
+    if not isinstance(raw, Mapping):
+        raise DataValidationError(f"{context} must be a mapping")
+    applies_to = frozenset(_string_list(raw, "applies_to", context, required=False))
+    unknown_lines = applies_to - lines.keys()
+    if unknown_lines:
+        raise DataValidationError(f"{context} references unknown lines: {sorted(unknown_lines)}")
+    applies_to_tiers = frozenset(_string_list(raw, "applies_to_tiers", context, required=False))
+    known_tiers = {tier.id for line in lines.values() for tier in line.tiers}
+    unknown_tiers = applies_to_tiers - known_tiers
+    if unknown_tiers:
+        raise DataValidationError(f"{context} references unknown tiers: {sorted(unknown_tiers)}")
+    if not applies_to and not applies_to_tiers:
+        raise DataValidationError(f"{context} must apply to lines or tiers")
+    modifiers = raw.get("modifiers")
+    if not isinstance(modifiers, Mapping) or not modifiers:
+        raise DataValidationError(f"{context}.modifiers must be a non-empty mapping")
+    hp = modifiers.get("hp", 0)
+    hp_multiplier = modifiers.get("hp_multiplier", 1)
+    if not isinstance(hp, (int, float)):
+        raise DataValidationError(f"{context}.modifiers.hp must be numeric")
+    if not isinstance(hp_multiplier, (int, float)):
+        raise DataValidationError(f"{context}.modifiers.hp_multiplier must be numeric")
+    attacks = _parse_optional_mapping(modifiers.get("attacks"), f"{context}.modifiers.attacks")
+    armors = _parse_optional_mapping(modifiers.get("armors"), f"{context}.modifiers.armors")
+    if not hp and hp_multiplier == 1 and not attacks and not armors:
+        raise DataValidationError(f"{context} has no effective modifier")
+    source = _required_text(raw, "source", context)
+    _validate_source(source, context)
+    return CivilizationBonus(
+        id=_required_text(raw, "id", context),
+        description=_required_text(raw, "description", context),
+        applies_to=applies_to,
+        applies_to_tiers=applies_to_tiers,
+        hp=float(hp),
+        hp_multiplier=float(hp_multiplier),
+        attacks=attacks,
+        armors=armors,
+        source=source,
+    )
+
+
+def _string_list(
+    raw: Mapping[str, Any],
+    key: str,
+    context: str,
+    *,
+    required: bool = True,
+) -> tuple[str, ...]:
+    value = raw.get(key)
+    if value is None and not required:
+        return ()
+    if not isinstance(value, Sequence) or isinstance(value, (str, bytes)):
+        raise DataValidationError(f"{context}.{key} must be a list")
+    result: list[str] = []
+    for index, item in enumerate(value):
+        if not isinstance(item, str) or not item.strip():
+            raise DataValidationError(f"{context}.{key}[{index}] must be non-empty text")
+        result.append(item.strip())
+    if required and not result:
+        raise DataValidationError(f"{context}.{key} cannot be empty")
+    return tuple(result)
+
+
+def _parse_civilizations(
+    raw: Any,
+    lines: Mapping[str, UnitLine],
+    upgrades: Mapping[str, Upgrade],
+) -> dict[str, CombatCivilization]:
+    if not isinstance(raw, Sequence) or isinstance(raw, (str, bytes)):
+        raise DataValidationError("civilizations must be a list")
+    civilizations: dict[str, CombatCivilization] = {}
+    known_tiers = {line_id: {tier.id for tier in line.tiers} for line_id, line in lines.items()}
+    for index, item in enumerate(raw):
+        context = f"civilizations[{index}]"
+        if not isinstance(item, Mapping):
+            raise DataValidationError(f"{context} must be a mapping")
+        civ_id = _required_text(item, "id", context)
+        if civ_id == "generic":
+            raise DataValidationError("generic is reserved for the synthesized all-tech civilization")
+        if civ_id in civilizations:
+            raise DataValidationError(f"Duplicate civilization id: {civ_id}")
+        raw_tiers = item.get("available_tiers")
+        if not isinstance(raw_tiers, Mapping) or not raw_tiers:
+            raise DataValidationError(f"{context}.available_tiers must be a non-empty mapping")
+        available_tiers: dict[str, tuple[str, ...]] = {}
+        for line_id, tier_ids_raw in raw_tiers.items():
+            if not isinstance(line_id, str) or line_id not in lines:
+                raise DataValidationError(f"{context}.available_tiers references unknown line: {line_id}")
+            tier_ids = _string_list(raw_tiers, line_id, f"{context}.available_tiers")
+            unknown = set(tier_ids) - known_tiers[line_id]
+            if unknown:
+                raise DataValidationError(
+                    f"{context}.available_tiers.{line_id} references unknown tiers: {sorted(unknown)}"
+                )
+            available_tiers[line_id] = tuple(
+                tier.id for tier in lines[line_id].tiers if tier.id in set(tier_ids)
+            )
+        technology_ids = frozenset(_string_list(item, "technologies", context))
+        unknown_upgrades = technology_ids - upgrades.keys()
+        if unknown_upgrades:
+            raise DataValidationError(f"{context}.technologies references unknown upgrades: {sorted(unknown_upgrades)}")
+        bonuses_raw = item.get("bonuses", [])
+        if not isinstance(bonuses_raw, Sequence) or isinstance(bonuses_raw, (str, bytes)):
+            raise DataValidationError(f"{context}.bonuses must be a list")
+        bonuses = tuple(
+            _parse_bonus(bonus, f"{context}.bonuses[{bonus_index}]", lines)
+            for bonus_index, bonus in enumerate(bonuses_raw)
+        )
+        source = _required_text(item, "source", context)
+        _validate_source(source, context)
+        civilizations[civ_id] = CombatCivilization(
+            id=civ_id,
+            name=_required_text(item, "name", context),
+            available_tiers=MappingProxyType(available_tiers),
+            technology_ids=technology_ids,
+            bonuses=bonuses,
+            source=source,
+        )
+    return civilizations
 
 
 @lru_cache(maxsize=1)
@@ -365,6 +567,84 @@ def resolve_unit(
         upgrade_ids=tuple(upgrade.id for upgrade in selected),
         upgrade_names=tuple(upgrade.name for upgrade in selected),
     )
+
+
+def _bonus_applies(bonus: CivilizationBonus, line_id: str, tier_id: str) -> bool:
+    return line_id in bonus.applies_to or tier_id in bonus.applies_to_tiers
+
+
+def _apply_bonus(unit: ResolvedUnit, bonus: CivilizationBonus) -> ResolvedUnit:
+    hp = (unit.hp + bonus.hp) * bonus.hp_multiplier
+    attacks = dict(unit.attacks)
+    armors = dict(unit.armors)
+    for armor_class, amount in bonus.attacks.items():
+        attacks[armor_class] = attacks.get(armor_class, 0) + amount
+    for armor_class, amount in bonus.armors.items():
+        armors[armor_class] = armors.get(armor_class, MISSING_ARMOR) + amount
+    return ResolvedUnit(
+        line_id=unit.line_id,
+        tier_id=unit.tier_id,
+        line_name=unit.line_name,
+        name=unit.name,
+        building=unit.building,
+        age=unit.age,
+        hp=hp,
+        attacks=MappingProxyType(attacks),
+        armors=MappingProxyType(armors),
+        costs=unit.costs,
+        upgrade_ids=unit.upgrade_ids,
+        upgrade_names=unit.upgrade_names,
+        civilization_id=unit.civilization_id,
+        civilization_name=unit.civilization_name,
+        bonus_ids=unit.bonus_ids + (bonus.id,),
+        bonus_descriptions=unit.bonus_descriptions + (bonus.description,),
+    )
+
+
+def resolve_civilization_unit(
+    civilization_id: str,
+    line_id: str,
+    tier_id: str,
+    upgrade_ids: Sequence[str] = (),
+    *,
+    dataset: CombatDataset | None = None,
+) -> ResolvedUnit:
+    """Resolve a unit for one civilization, enforcing that civ's unit and tech access."""
+
+    data = dataset or get_dataset()
+    if civilization_id != "generic":
+        tier_ids = data.tier_ids_for(civilization_id, line_id)
+        civilization = data.civilization(civilization_id)
+        if tier_id not in tier_ids:
+            raise ValueError(f"{civilization.name} cannot field {tier_id}")
+        unavailable_upgrades = set(upgrade_ids) - civilization.technology_ids
+        if unavailable_upgrades:
+            raise ValueError(
+                f"{civilization.name} cannot research upgrades: {sorted(unavailable_upgrades)}"
+            )
+    unit = resolve_unit(line_id, tier_id, upgrade_ids, dataset=data)
+    unit = ResolvedUnit(
+        line_id=unit.line_id,
+        tier_id=unit.tier_id,
+        line_name=unit.line_name,
+        name=unit.name,
+        building=unit.building,
+        age=unit.age,
+        hp=unit.hp,
+        attacks=unit.attacks,
+        armors=unit.armors,
+        costs=unit.costs,
+        upgrade_ids=unit.upgrade_ids,
+        upgrade_names=unit.upgrade_names,
+        civilization_id=civilization_id,
+        civilization_name=data.civilization_name(civilization_id),
+    )
+    if civilization_id == "generic":
+        return unit
+    for bonus in data.civilization(civilization_id).bonuses:
+        if _bonus_applies(bonus, line_id, tier_id):
+            unit = _apply_bonus(unit, bonus)
+    return unit
 
 
 def calculate_damage(attacker: ResolvedUnit, defender: ResolvedUnit) -> DamageResult:
