@@ -37,6 +37,11 @@ LOCAL_UNIT_TIERS = {
     "cavalry_archer": [("cavalry_archer", 39), ("heavy_cavalry_archer", 474)],
     "hand_cannoneer": [("hand_cannoneer", 5)],
     "rattan_archer": [("rattan_archer", 1129), ("elite_rattan_archer", 1131)],
+    "genoese_crossbowman": [("genoese_crossbowman", 866), ("elite_genoese_crossbowman", 868)],
+    "condottiero": [("condottiero", 882)],
+    "organ_gun": [("organ_gun", 1001), ("elite_organ_gun", 1003)],
+    "caravel": [("caravel", 1004), ("elite_caravel", 1006)],
+    "fire_lancer": [("fire_lancer", 1901), ("elite_fire_lancer", 1903)],
     "scout_cavalry": [("scout_cavalry", 448), ("light_cavalry", 546), ("hussar", 441)],
     "knight": [("knight", 38), ("cavalier", 283), ("paladin", 569)],
     "camel_rider": [("camel_rider", 329), ("heavy_camel_rider", 330)],
@@ -76,6 +81,9 @@ LOCAL_TECHS = {
     "plate_barding": 80,
     "bloodlines": 435,
     "parthian_tactics": 436,
+    "chatras": 628,
+    "careening": 374,
+    "dry_dock": 375,
 }
 
 
@@ -105,7 +113,11 @@ def yaml_list(values: list[str]) -> str:
 
 def print_civ(civ_name: str, civ: dict[str, Any], local_lines: list[str]) -> None:
     available = ordered_available_tiers(set(civ.get("Unit", [])), local_lines)
-    techs = available_techs(set(civ.get("Tech", [])))
+    # Naval research is only relevant when a configured ship is available.
+    techs = [
+        tech for tech in available_techs(set(civ.get("Tech", [])))
+        if tech not in {"careening", "dry_dock"} or "caravel" in available
+    ]
     civ_id = civ_name.lower().replace(" ", "_")
 
     print(f"  - id: {civ_id}")

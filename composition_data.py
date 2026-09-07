@@ -20,7 +20,7 @@ from damage_calculations import (
 )
 
 
-DEFAULT_COMPOSITION_DATA_PATH = Path(__file__).parent / "data" / "aoe2_lategame_2026-07-12.yaml"
+DEFAULT_COMPOSITION_DATA_PATH = Path(__file__).parent / "data" / "compositions.yaml"
 ALLOWED_MODIFIERS = frozenset(
     {
         "accuracy",
@@ -492,10 +492,24 @@ def resolve_civilization_unit(
     if unit_profile_id not in civilization.unit_profile_ids:
         raise ValueError(f"{civilization.name} cannot field {unit_profile_id}")
 
+    # This snapshot can define its own combat effect for research that is also
+    # added to the damage dataset later. Prefer the explicit composition effect
+    # for that profile so the same technology is not applied twice.
+    composition_combat_techs = {
+        effect.technology_id
+        for effect in composition_dataset.technology_effects.values()
+        if {"hp", "hp_multiplier", "attacks", "armors"} & effect.modifiers.keys()
+        and _applies_to_profile(
+            profile,
+            applies_to_profiles=effect.applies_to_unit_profiles,
+            applies_to_tags=effect.applies_to_tags,
+        )
+    }
     combat_upgrade_ids = tuple(
         upgrade.id
         for upgrade in combat_dataset.upgrades.values()
         if upgrade.id in civilization.technology_ids and profile.line_id in upgrade.applies_to
+        and upgrade.id not in composition_combat_techs
     )
     combat = resolve_unit(
         profile.line_id,

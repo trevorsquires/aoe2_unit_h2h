@@ -1,0 +1,27 @@
+schema_version: 1
+upgrades:
+  - {id: forging, name: Forging, age: Feudal Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman, condottiero, fire_lancer], modifiers: {attacks: {melee: 1}}, source: https://aoe2techtree.net/}
+  - {id: iron_casting, name: Iron Casting, age: Castle Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman, condottiero, fire_lancer], modifiers: {attacks: {melee: 1}}, source: https://aoe2techtree.net/}
+  - {id: blast_furnace, name: Blast Furnace, age: Imperial Age, applies_to: [militia, champi, spearman, scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan, huskarl, ghulam, throwing_axeman, condottiero, fire_lancer], modifiers: {attacks: {melee: 2}}, source: https://aoe2techtree.net/}
+  - {id: fletching, name: Fletching, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer, genoese_crossbowman, caravel], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: bodkin_arrow, name: Bodkin Arrow, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer, genoese_crossbowman, caravel], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: bracer, name: Bracer, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, rattan_archer, genoese_crossbowman, caravel], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chemistry, name: Chemistry, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, scorpion, rattan_archer, genoese_crossbowman, caravel], modifiers: {attacks: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: scale_mail, name: Scale Mail Armor, age: Feudal Age, applies_to: [militia, champi, spearman, huskarl, ghulam, throwing_axeman, condottiero, fire_lancer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chain_mail, name: Chain Mail Armor, age: Castle Age, applies_to: [militia, champi, spearman, huskarl, ghulam, throwing_axeman, condottiero, fire_lancer], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: plate_mail, name: Plate Mail Armor, age: Imperial Age, applies_to: [militia, champi, spearman, throwing_axeman, condottiero, fire_lancer], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: gambesons, name: Gambesons, age: Castle Age, applies_to: [militia], modifiers: {armors: {pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: loom, name: Loom, age: Dark Age, applies_to: [villager], modifiers: {hp: 15, armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: padded_archer, name: Padded Archer Armor, age: Feudal Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador, genoese_crossbowman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: leather_archer, name: Leather Archer Armor, age: Castle Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador, genoese_crossbowman], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: ring_archer, name: Ring Archer Armor, age: Imperial Age, applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, rattan_archer, conquistador, genoese_crossbowman], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: scale_barding, name: Scale Barding Armor, age: Feudal Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: chain_barding, name: Chain Barding Armor, age: Castle Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 1}}, source: https://aoe2techtree.net/}
+  - {id: plate_barding, name: Plate Barding Armor, age: Imperial Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, centurion, tarkan], modifiers: {armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+  - {id: bloodlines, name: Bloodlines, age: Feudal Age, applies_to: [scout_cavalry, knight, camel_rider, imperial_camel_rider, battle_elephant, steppe_lancer, cavalry_archer, conquistador, centurion, tarkan], modifiers: {hp: 20}, source: https://aoe2techtree.net/}
+  - {id: parthian_tactics, name: Parthian Tactics, age: Imperial Age, applies_to: [cavalry_archer], modifiers: {attacks: {spearman: 2}, armors: {melee: 1, pierce: 2}}, source: https://aoe2techtree.net/}
+
+  - {id: chatras, name: Chatras, age: Castle Age, applies_to: [battle_elephant], modifiers: {hp: 100}, source: https://aoe2techtree.net/#Vietnamese}
+  - {id: careening, name: Careening, age: Castle Age, applies_to: [caravel], modifiers: {armors: {pierce: 1}}, source: https://aoe2techtree.net/#Portuguese}
+  - {id: dry_dock, name: Dry Dock, age: Imperial Age, applies_to: [caravel], modifiers: {armors: {pierce: 1}}, source: https://aoe2techtree.net/#Portuguese}
+

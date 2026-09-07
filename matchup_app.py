@@ -448,7 +448,7 @@ def render_result_summary(
 data = composition_dataset()
 st.title("AoE2 Matchup Lab")
 st.markdown(
-    f'<p class="subtle">Manual deterministic composition battles | dataset snapshot {data.snapshot_date}</p>',
+    '<p class="subtle">Manual deterministic composition battles | current local dataset</p>',
     unsafe_allow_html=True,
 )
 

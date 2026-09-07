@@ -4,12 +4,23 @@ import pytest
 import yaml
 
 from damage_calculations import (
+    AGE_NAMES,
+    COMBAT_DATA_FILES,
+    DEFAULT_DATA_PATH,
     DataValidationError,
     calculate_damage,
     load_dataset,
     resolve_civilization_unit,
     resolve_unit,
 )
+
+
+def current_combat_raw():
+    raw = {"schema_version": 1}
+    for key, filename in COMBAT_DATA_FILES.items():
+        component = yaml.safe_load((DEFAULT_DATA_PATH / filename).read_text(encoding="utf-8"))
+        raw[key] = component[key]
+    return raw
 
 
 @pytest.fixture(scope="module")
@@ -320,7 +331,7 @@ def test_every_configured_pair_calculates(data):
         for line in data.lines.values()
         for tier in line.tiers
     ]
-    assert len(units) == 58
+    assert len(units) == 67
     for attacker in units:
         for defender in units:
             result = calculate_damage(attacker, defender)
@@ -329,10 +340,173 @@ def test_every_configured_pair_calculates(data):
 
 
 def test_duplicate_line_id_fails_validation(tmp_path: Path):
-    original = yaml.safe_load(Path("data/aoe2_de_2026-06-30.yaml").read_text(encoding="utf-8"))
+    original = current_combat_raw()
     original["unit_lines"].append(original["unit_lines"][0])
     invalid = tmp_path / "invalid.yaml"
     invalid.write_text(yaml.safe_dump(original), encoding="utf-8")
 
     with pytest.raises(DataValidationError, match="Duplicate unit-line id"):
         load_dataset(invalid)
+
+
+def test_requested_civilizations_and_technology_restrictions(data):
+    for civ in ("vietnamese", "italians", "portuguese"):
+        assert data.civilization_ids.count(civ) == 1
+    assert data.tier_ids_for("italians", "spearman") == ("spearman", "pikeman")
+    assert data.tier_ids_for("portuguese", "scout_cavalry") == ("scout_cavalry", "light_cavalry")
+    assert data.tier_ids_for("vietnamese", "fire_lancer") == ("fire_lancer", "elite_fire_lancer")
+    assert "gambesons" not in data.civilization("italians").technology_ids
+    assert "gambesons" in data.civilization("portuguese").technology_ids
+    with pytest.raises(ValueError, match="cannot research"):
+        resolve_civilization_unit("italians", "knight", "knight", ["chatras"], dataset=data)
+    with pytest.raises(KeyError, match="cannot field"):
+        resolve_civilization_unit("portuguese", "genoese_crossbowman", "genoese_crossbowman", dataset=data)
+
+
+def test_genoese_crossbowman_counters_mounted_units(data):
+    genoese = resolve_civilization_unit(
+        "italians", "genoese_crossbowman", "elite_genoese_crossbowman",
+        ["fletching", "bodkin_arrow", "bracer", "chemistry", "padded_archer", "leather_archer", "ring_archer"],
+        dataset=data,
+    )
+    assert (genoese.hp, genoese.main_attack) == (50, 10)
+    assert (genoese.melee_armor, genoese.pierce_armor) == (5, 5)
+    knight = resolve_unit("knight", "knight", dataset=data)
+    elephant = resolve_unit("battle_elephant", "battle_elephant", dataset=data)
+    camel = resolve_unit("camel_rider", "camel_rider", dataset=data)
+    assert calculate_damage(genoese, knight).damage == 15
+    assert calculate_damage(genoese, elephant).damage == 22
+    assert calculate_damage(genoese, camel).damage == 16
+    assert resolve_civilization_unit("italians", "skirmisher", "skirmisher", dataset=data).melee_armor == 0
+    assert resolve_civilization_unit("italians", "hand_cannoneer", "hand_cannoneer", dataset=data).pierce_armor == 0
+
+
+def test_condottiero_counters_gunpowder_and_resists_infantry_bonus(data):
+    condo = resolve_civilization_unit("italians", "condottiero", "condottiero", dataset=data)
+    cannon = resolve_unit("hand_cannoneer", "hand_cannoneer", dataset=data)
+    militia = resolve_unit("militia", "militia", dataset=data)
+    assert condo.hp == 80
+    assert calculate_damage(condo, cannon).damage == 19
+    assert calculate_damage(cannon, condo).damage == 16
+    # The negative Condottiero class must not reduce hits against other units.
+    assert calculate_damage(cannon, militia).damage == 26
+    upgraded = resolve_civilization_unit(
+        "italians", "condottiero", "condottiero",
+        ["forging", "iron_casting", "blast_furnace", "scale_mail", "chain_mail", "plate_mail"], dataset=data,
+    )
+    assert (upgraded.main_attack, upgraded.melee_armor, upgraded.pierce_armor) == (14, 5, 5)
+
+
+def test_organ_gun_primary_hit_and_upgrade_access(data):
+    organ = resolve_civilization_unit("portuguese", "organ_gun", "elite_organ_gun", dataset=data)
+    militia = resolve_unit("militia", "militia", dataset=data)
+    condo = resolve_unit("condottiero", "condottiero", dataset=data)
+    assert (organ.hp, organ.main_attack, organ.pierce_armor) == (70, 8, 6)
+    assert organ.costs.gold == 56
+    assert calculate_damage(organ, militia).damage == 9
+    assert calculate_damage(organ, condo).damage == 8
+    assert calculate_damage(condo, organ).damage == 18
+    assert not data.upgrades_for("organ_gun", "portuguese")
+
+
+def test_vietnamese_chatras_and_fire_lancer_hp(data):
+    elephant = resolve_civilization_unit(
+        "vietnamese", "battle_elephant", "elite_battle_elephant", ["chatras", "bloodlines"], dataset=data,
+    )
+    assert elephant.hp == 420
+    lancer = resolve_civilization_unit("vietnamese", "fire_lancer", "elite_fire_lancer", dataset=data)
+    assert lancer.hp == 102
+    assert calculate_damage(lancer, resolve_unit("knight", "knight", dataset=data)).damage == 23
+    assert resolve_civilization_unit("vietnamese", "rattan_archer", "rattan_archer", dataset=data).hp == 40
+    assert resolve_civilization_unit("vietnamese", "skirmisher", "imperial_skirmisher", dataset=data).hp == 48
+
+
+def test_caravel_upgrades_and_portuguese_bonuses(data):
+    caravel = resolve_civilization_unit("portuguese", "caravel", "caravel", dataset=data)
+    elite = resolve_civilization_unit(
+        "portuguese", "caravel", "elite_caravel",
+        ["fletching", "bodkin_arrow", "bracer", "chemistry", "careening", "dry_dock"], dataset=data,
+    )
+    assert caravel.hp == pytest.approx(149.5)
+    assert (elite.hp, elite.main_attack, elite.pierce_armor) == (180, 11, 8)
+    assert elite.costs.wood == 90
+    assert elite.costs.gold == pytest.approx(34.4)
+    assert calculate_damage(elite, caravel).damage == 12
+    assert calculate_damage(resolve_unit("bombard_cannon", "bombard_cannon", dataset=data), caravel).damage == 80
+
+
+def test_new_civilization_discounts_change_economic_damage(data):
+    italian = resolve_civilization_unit("italians", "hand_cannoneer", "hand_cannoneer", dataset=data)
+    portuguese = resolve_civilization_unit("portuguese", "knight", "knight", dataset=data)
+    generic = resolve_unit("hand_cannoneer", "hand_cannoneer", dataset=data)
+    assert (italian.costs.food, italian.costs.gold) == (36, 40)
+    assert (portuguese.costs.food, portuguese.costs.gold) == (60, 60)
+    assert generic.costs.total == 95
+    attacker = resolve_unit("archer", "archer", dataset=data)
+    assert calculate_damage(attacker, italian).resource_loss_total == pytest.approx(7.6)
+
+
+@pytest.mark.parametrize("multipliers", [{"silver": 0.8}, {"gold": -1}, {"gold": float("inf")}, {"gold": "cheap"}])
+def test_invalid_cost_multipliers_are_rejected(tmp_path, multipliers):
+    original = current_combat_raw()
+    original["civilizations"][-1]["bonuses"][0]["modifiers"] = {"cost_multipliers": multipliers}
+    path = tmp_path / "invalid.yaml"
+    path.write_text(yaml.safe_dump(original))
+    with pytest.raises(DataValidationError):
+        load_dataset(path)
+
+
+def test_age_filters_unit_lines_tiers_and_research(data):
+    assert AGE_NAMES == ("Dark Age", "Feudal Age", "Castle Age", "Imperial Age")
+    assert data.line_ids_for("generic", "Dark Age") == ("villager", "militia", "champi")
+    assert data.tier_ids_for("generic", "militia", "Castle Age") == (
+        "militia",
+        "man_at_arms",
+        "long_swordsman",
+    )
+    assert "champion" not in data.tier_ids_for("generic", "militia", "Castle Age")
+    castle_upgrades = {upgrade.id for upgrade in data.upgrades_for("militia", "generic", "Castle Age")}
+    assert {"forging", "iron_casting", "scale_mail", "chain_mail", "gambesons"} <= castle_upgrades
+    assert {"blast_furnace", "plate_mail"}.isdisjoint(castle_upgrades)
+    assert not data.tier_ids_for("italians", "condottiero", "Castle Age")
+    assert "condottiero" not in data.line_ids_for("italians", "Castle Age")
+
+
+def test_combat_yaml_is_split_into_stable_themed_files():
+    assert {path.name for path in DEFAULT_DATA_PATH.glob("*.yaml")} == {
+        *COMBAT_DATA_FILES.values(),
+        "compositions.yaml",
+    }
+
+
+def test_resolvers_reject_units_and_research_from_later_ages(data):
+    with pytest.raises(ValueError, match="Champion is not available in Castle Age"):
+        resolve_unit("militia", "champion", age="Castle Age", dataset=data)
+    with pytest.raises(ValueError, match="Blast Furnace is not available in Castle Age"):
+        resolve_unit(
+            "militia",
+            "long_swordsman",
+            ["blast_furnace"],
+            age="Castle Age",
+            dataset=data,
+        )
+    with pytest.raises(ValueError, match="Franks cannot field paladin"):
+        resolve_civilization_unit("franks", "knight", "paladin", age="Castle Age", dataset=data)
+    unit = resolve_civilization_unit(
+        "franks",
+        "knight",
+        "knight",
+        ["forging", "iron_casting", "scale_barding", "chain_barding"],
+        age="Castle Age",
+        dataset=data,
+    )
+    assert unit.main_attack == 12
+
+
+def test_invalid_age_in_data_is_rejected(tmp_path):
+    original = current_combat_raw()
+    original["unit_lines"][0]["tiers"][0]["age"] = "Discovery Age"
+    path = tmp_path / "invalid.yaml"
+    path.write_text(yaml.safe_dump(original))
+    with pytest.raises(DataValidationError, match="age is invalid"):
+        load_dataset(path)

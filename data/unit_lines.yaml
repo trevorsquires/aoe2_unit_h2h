@@ -1,0 +1,250 @@
+schema_version: 1
+# Attack and armor keys are semantic armor classes. Missing armor classes resolve
+# to the engine default of 1000, so bonuses apply only to listed defender classes.
+unit_lines:
+  - id: villager
+    name: Villager
+    building: Town Center
+    source: https://ageofempires.fandom.com/wiki/Villager_(Age_of_Empires_II)
+    tiers:
+      - {id: villager, name: Villager, age: Dark Age, stats: {hp: 25, attacks: {melee: 3, pierce: 0, stone_defense: 6, heavy_siege: 6, all_buildings: 3}, armors: {melee: 0, pierce: 0, infantry: 0, civilian: 0}, costs: {food: 50}}}
+
+  - id: militia
+    name: Militia line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Militia_(Age_of_Empires_II)
+    tiers:
+      - {id: militia, name: Militia, age: Dark Age, stats: {hp: 40, attacks: {melee: 4, pierce: 0}, armors: {melee: 0, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: man_at_arms, name: Man-at-Arms, age: Feudal Age, stats: {hp: 45, attacks: {melee: 6, pierce: 0, shock_infantry: 2}, armors: {melee: 0, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: long_swordsman, name: Long Swordsman, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0, shock_infantry: 6}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: two_handed_swordsman, name: Two-Handed Swordsman, age: Imperial Age, stats: {hp: 60, attacks: {melee: 12, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+      - {id: champion, name: Champion, age: Imperial Age, stats: {hp: 70, attacks: {melee: 13, pierce: 0, shock_infantry: 10}, armors: {melee: 1, pierce: 1, infantry: 0}, costs: {food: 60, gold: 20}}}
+
+  - id: champi
+    name: Champi line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Champi_Warrior
+    tiers:
+      - {id: champi_scout, name: Champi Scout, age: Dark Age, stats: {hp: 35, attacks: {melee: 3, pierce: 0, cavalry: 1, camel: 1, shock_infantry: 3, siege: 2}, armors: {melee: 0, pierce: 2, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: champi_runner, name: Champi Runner, age: Feudal Age, stats: {hp: 40, attacks: {melee: 5, pierce: 0, shock_infantry: 1, siege: 2}, armors: {melee: 0, pierce: 2, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: champi_warrior, name: Champi Warrior, age: Castle Age, stats: {hp: 55, attacks: {melee: 9, pierce: 0, shock_infantry: 1, siege: 3, standard_buildings: 2}, armors: {melee: 0, pierce: 3, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+      - {id: elite_champi_warrior, name: Elite Champi Warrior, age: Imperial Age, stats: {hp: 65, attacks: {melee: 11, pierce: 0, shock_infantry: 1, siege: 3, standard_buildings: 3}, armors: {melee: 0, pierce: 4, infantry: 0, shock_infantry: 0}, costs: {food: 50, gold: 25}}}
+
+  - id: spearman
+    name: Spearman line
+    building: Barracks
+    source: https://ageofempires.fandom.com/wiki/Spearman_(Age_of_Empires_II)
+    tiers:
+      - {id: spearman, name: Spearman, age: Feudal Age, stats: {hp: 45, attacks: {melee: 3, pierce: 0, cavalry: 15, war_elephant: 15, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: pikeman, name: Pikeman, age: Castle Age, stats: {hp: 55, attacks: {melee: 4, pierce: 0, cavalry: 22, war_elephant: 25, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+      - {id: halberdier, name: Halberdier, age: Imperial Age, stats: {hp: 60, attacks: {melee: 6, pierce: 0, cavalry: 32, war_elephant: 28, spearman: 0}, armors: {melee: 0, pierce: 0, infantry: 0, spearman: 0}, costs: {food: 35, wood: 25}}}
+
+  - id: archer
+    name: Archer line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Archer_(Age_of_Empires_II)
+    tiers:
+      - {id: archer, name: Archer, age: Feudal Age, stats: {hp: 30, attacks: {pierce: 4, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+      - {id: crossbowman, name: Crossbowman, age: Castle Age, stats: {hp: 35, attacks: {pierce: 5, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+      - {id: arbalester, name: Arbalester, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 6, spearman: 3}, armors: {melee: 0, pierce: 0, archer: 0}, costs: {wood: 25, gold: 45}}}
+
+  - id: skirmisher
+    name: Skirmisher line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Skirmisher_(Age_of_Empires_II)
+    tiers:
+      - {id: skirmisher, name: Skirmisher, age: Feudal Age, stats: {hp: 30, attacks: {pierce: 2, archer: 3, spearman: 3, cavalry_archer: 0}, armors: {melee: 0, pierce: 3, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+      - {id: elite_skirmisher, name: Elite Skirmisher, age: Castle Age, stats: {hp: 35, attacks: {pierce: 3, archer: 4, spearman: 4, cavalry_archer: 2}, armors: {melee: 0, pierce: 4, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+      - {id: imperial_skirmisher, name: Imperial Skirmisher, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 4, archer: 5, spearman: 4, cavalry_archer: 3}, armors: {melee: 0, pierce: 5, archer: 0, skirmisher: 0}, costs: {food: 35, wood: 25}}}
+
+  - id: cavalry_archer
+    name: Cavalry Archer line
+    building: Archery Range
+    source: https://ageofempires.fandom.com/wiki/Cavalry_Archer_(Age_of_Empires_II)
+    tiers:
+      - {id: cavalry_archer, name: Cavalry Archer, age: Castle Age, stats: {hp: 50, attacks: {pierce: 6, spearman: 2}, armors: {melee: 0, pierce: 0, archer: 0, cavalry_archer: 0, cavalry: 0}, costs: {wood: 40, gold: 60}}}
+      - {id: heavy_cavalry_archer, name: Heavy Cavalry Archer, age: Imperial Age, stats: {hp: 60, attacks: {pierce: 7, spearman: 4}, armors: {melee: 1, pierce: 0, archer: 0, cavalry_archer: 0, cavalry: 0}, costs: {wood: 40, gold: 60}}}
+
+  - id: hand_cannoneer
+    name: Hand Cannoneer
+    building: Archery Range
+    source: https://aoe2techtree.net/#Italians
+    tiers:
+      - {id: hand_cannoneer, name: Hand Cannoneer, age: Imperial Age, stats: {hp: 40, attacks: {pierce: 17, infantry: 10, spearman: 1, ram: 2, condottiero: -10}, armors: {melee: 1, pierce: 0, archer: 0, gunpowder: 0}, costs: {food: 45, gold: 50}}}
+
+  - id: rattan_archer
+    name: Rattan Archer line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Rattan_Archer
+    tiers:
+      - {id: rattan_archer, name: Rattan Archer, age: Castle Age, stats: {hp: 40, attacks: {pierce: 6, spearman: 2}, armors: {melee: 0, pierce: 4, archer: 0}, costs: {wood: 50, gold: 45}}}
+      - {id: elite_rattan_archer, name: Elite Rattan Archer, age: Imperial Age, stats: {hp: 45, attacks: {pierce: 7, spearman: 2}, armors: {melee: 0, pierce: 6, archer: 0}, costs: {wood: 50, gold: 45}}}
+
+  - id: scout_cavalry
+    name: Scout Cavalry line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Scout_Cavalry_(Age_of_Empires_II)
+    tiers:
+      - {id: scout_cavalry, name: Scout Cavalry, age: Feudal Age, stats: {hp: 45, attacks: {melee: 5, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+      - {id: light_cavalry, name: Light Cavalry, age: Castle Age, stats: {hp: 60, attacks: {melee: 7, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+      - {id: hussar, name: Hussar, age: Imperial Age, stats: {hp: 75, attacks: {melee: 7, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 80}}}
+
+  - id: knight
+    name: Knight line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Knight_(Age_of_Empires_II)
+    tiers:
+      - {id: knight, name: Knight, age: Castle Age, stats: {hp: 100, attacks: {melee: 10, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
+      - {id: cavalier, name: Cavalier, age: Imperial Age, stats: {hp: 120, attacks: {melee: 12, pierce: 0}, armors: {melee: 2, pierce: 2, cavalry: 0}, costs: {food: 60, gold: 75}}}
+      - {id: paladin, name: Paladin, age: Imperial Age, stats: {hp: 160, attacks: {melee: 14, pierce: 0}, armors: {melee: 2, pierce: 3, cavalry: 0}, costs: {food: 60, gold: 75}}}
+
+  - id: camel_rider
+    name: Camel Rider line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Camel_Rider_(Age_of_Empires_II)
+    tiers:
+      - {id: camel_rider, name: Camel Rider, age: Castle Age, stats: {hp: 100, attacks: {melee: 6, pierce: 0, cavalry: 9, camel: 5, ship: 5}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+      - {id: heavy_camel_rider, name: Heavy Camel Rider, age: Imperial Age, stats: {hp: 120, attacks: {melee: 7, pierce: 0, cavalry: 18, camel: 9, ship: 9, mameluke: 7}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+
+  - id: imperial_camel_rider
+    name: Imperial Camel Rider
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Imperial_Camel_Rider
+    tiers:
+      - {id: imperial_camel_rider, name: Imperial Camel Rider, age: Imperial Age, stats: {hp: 140, attacks: {melee: 8, pierce: 0, cavalry: 18, camel: 9, ship: 9, mameluke: 7}, armors: {melee: 0, pierce: 0, camel: 0}, costs: {food: 55, gold: 60}}}
+
+  - id: battle_elephant
+    name: Battle Elephant line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Battle_Elephant
+    tiers:
+      - {id: battle_elephant, name: Battle Elephant, age: Castle Age, stats: {hp: 250, attacks: {melee: 12, pierce: 0, all_buildings: 4, stone_defense: 4}, armors: {melee: 1, pierce: 2, cavalry: 0, war_elephant: 0}, costs: {food: 100, gold: 70}}}
+      - {id: elite_battle_elephant, name: Elite Battle Elephant, age: Imperial Age, stats: {hp: 300, attacks: {melee: 14, pierce: 0, all_buildings: 7, stone_defense: 7}, armors: {melee: 1, pierce: 3, cavalry: 0, war_elephant: 0}, costs: {food: 100, gold: 70}}}
+
+  - id: steppe_lancer
+    name: Steppe Lancer line
+    building: Stable
+    source: https://ageofempires.fandom.com/wiki/Steppe_Lancer
+    tiers:
+      - {id: steppe_lancer, name: Steppe Lancer, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0}, armors: {melee: 0, pierce: 1, cavalry: 0}, costs: {food: 70, gold: 40}}}
+      - {id: elite_steppe_lancer, name: Elite Steppe Lancer, age: Imperial Age, stats: {hp: 80, attacks: {melee: 11, pierce: 0}, armors: {melee: 0, pierce: 2, cavalry: 0}, costs: {food: 70, gold: 40}}}
+
+  - id: centurion
+    name: Centurion line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Centurion_(Age_of_Empires_II)
+    tiers:
+      - {id: centurion, name: Centurion, age: Castle Age, stats: {hp: 110, attacks: {melee: 13, pierce: 0}, armors: {melee: 2, pierce: 3, cavalry: 0}, costs: {food: 75, gold: 85}}}
+      - {id: elite_centurion, name: Elite Centurion, age: Imperial Age, stats: {hp: 155, attacks: {melee: 15, pierce: 0}, armors: {melee: 3, pierce: 3, cavalry: 0}, costs: {food: 75, gold: 85}}}
+
+  - id: tarkan
+    name: Tarkan line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Tarkan
+    tiers:
+      - {id: tarkan, name: Tarkan, age: Castle Age, stats: {hp: 100, attacks: {melee: 8, pierce: 0, stone_defense: 12, castles: 10, all_buildings: 8, walls_and_gates: 8}, armors: {melee: 1, pierce: 3, cavalry: 0}, costs: {food: 60, gold: 60}}}
+      - {id: elite_tarkan, name: Elite Tarkan, age: Imperial Age, stats: {hp: 150, attacks: {melee: 11, pierce: 0, stone_defense: 12, castles: 10, all_buildings: 10, walls_and_gates: 10}, armors: {melee: 1, pierce: 4, cavalry: 0}, costs: {food: 60, gold: 60}}}
+
+  - id: conquistador
+    name: Conquistador line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Conquistador_(Age_of_Empires_II)
+    tiers:
+      - {id: conquistador, name: Conquistador, age: Castle Age, stats: {hp: 55, attacks: {pierce: 16, ram: 4}, armors: {melee: 2, pierce: 1, archer: 0, cavalry_archer: 0, cavalry: 0, gunpowder: 0, unique_unit: 0}, costs: {food: 70, gold: 60}}}
+      - {id: elite_conquistador, name: Elite Conquistador, age: Imperial Age, stats: {hp: 70, attacks: {pierce: 19, ram: 6, all_buildings: 2}, armors: {melee: 2, pierce: 2, archer: 0, cavalry_archer: 0, cavalry: 0, gunpowder: 0, unique_unit: 0}, costs: {food: 70, gold: 60}}}
+
+  - id: huskarl
+    name: Huskarl line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Huskarl_(Age_of_Empires_II)
+    tiers:
+      - {id: huskarl, name: Huskarl, age: Castle Age, stats: {hp: 60, attacks: {melee: 10, pierce: 0, archer: 6, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 6, infantry: 0, unique_unit: 0}, costs: {food: 75, gold: 35}}}
+      - {id: elite_huskarl, name: Elite Huskarl, age: Imperial Age, stats: {hp: 70, attacks: {melee: 12, pierce: 0, archer: 10, shock_infantry: 3, standard_buildings: 3}, armors: {melee: 0, pierce: 8, infantry: 0, unique_unit: 0}, costs: {food: 75, gold: 35}}}
+
+  - id: ghulam
+    name: Ghulam line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Ghulam_(Age_of_Empires_II)
+    tiers:
+      - {id: ghulam, name: Ghulam, age: Castle Age, stats: {hp: 60, attacks: {melee: 9, pierce: 0, archer: 5, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 3, infantry: 0, unique_unit: 0}, costs: {food: 30, gold: 45}}}
+      - {id: elite_ghulam, name: Elite Ghulam, age: Imperial Age, stats: {hp: 70, attacks: {melee: 11, pierce: 0, archer: 6, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 0, pierce: 6, infantry: 0, unique_unit: 0}, costs: {food: 30, gold: 45}}}
+
+  - id: throwing_axeman
+    name: Throwing Axeman line
+    building: Castle
+    source: https://ageofempires.fandom.com/wiki/Throwing_Axeman_(Age_of_Empires_II)
+    tiers:
+      - {id: throwing_axeman, name: Throwing Axeman, age: Castle Age, stats: {hp: 60, attacks: {melee: 7, pierce: 0, shock_infantry: 1, standard_buildings: 1}, armors: {melee: 0, pierce: 0, infantry: 0}, costs: {food: 55, gold: 25}}}
+      - {id: elite_throwing_axeman, name: Elite Throwing Axeman, age: Imperial Age, stats: {hp: 70, attacks: {melee: 8, pierce: 0, shock_infantry: 2, standard_buildings: 2}, armors: {melee: 1, pierce: 0, infantry: 0}, costs: {food: 55, gold: 25}}}
+
+  - id: ram
+    name: Ram line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Battering_Ram_(Age_of_Empires_II)
+    tiers:
+      - {id: battering_ram, name: Battering Ram, age: Castle Age, stats: {hp: 175, attacks: {melee: 2, pierce: 0, siege: 40}, armors: {melee: -3, pierce: 180, siege: 0, ram: 0}, costs: {wood: 160, gold: 75}}}
+      - {id: capped_ram, name: Capped Ram, age: Imperial Age, stats: {hp: 200, attacks: {melee: 3, pierce: 0, siege: 50}, armors: {melee: -2, pierce: 190, siege: 0, ram: 1}, costs: {wood: 160, gold: 75}}}
+      - {id: siege_ram, name: Siege Ram, age: Imperial Age, stats: {hp: 270, attacks: {melee: 4, pierce: 0, siege: 65}, armors: {melee: -1, pierce: 195, siege: 0, ram: 2}, costs: {wood: 160, gold: 75}}}
+
+  - id: mangonel
+    name: Mangonel line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Mangonel_(Age_of_Empires_II)
+    tiers:
+      - {id: mangonel, name: Mangonel, age: Castle Age, stats: {hp: 50, attacks: {melee: 40, pierce: 0, siege: 12, heavy_siege: 40}, armors: {melee: 0, pierce: 6, siege: 0}, costs: {wood: 160, gold: 135}}}
+      - {id: onager, name: Onager, age: Imperial Age, stats: {hp: 60, attacks: {melee: 50, pierce: 0, siege: 12, heavy_siege: 50}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 160, gold: 135}}}
+      - {id: siege_onager, name: Siege Onager, age: Imperial Age, stats: {hp: 70, attacks: {melee: 75, pierce: 0, siege: 12, heavy_siege: 60}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 160, gold: 135}}}
+
+  - id: scorpion
+    name: Scorpion line
+    building: Siege Workshop
+    source: https://ageofempires.fandom.com/wiki/Scorpion_(Age_of_Empires_II)
+    tiers:
+      - {id: scorpion, name: Scorpion, age: Castle Age, stats: {hp: 40, attacks: {melee: 0, pierce: 11, infantry: 1, war_elephant: 6, ram: 1}, armors: {melee: 0, pierce: 7, siege: 0}, costs: {wood: 75, gold: 75}}}
+      - {id: heavy_scorpion, name: Heavy Scorpion, age: Imperial Age, stats: {hp: 60, attacks: {melee: 0, pierce: 14, infantry: 2, war_elephant: 8, ram: 2}, armors: {melee: 0, pierce: 8, siege: 0}, costs: {wood: 75, gold: 75}}}
+
+  - id: bombard_cannon
+    name: Bombard Cannon
+    building: Siege Workshop
+    source: https://aoe2techtree.net/#Portuguese
+    tiers:
+      - {id: bombard_cannon, name: Bombard Cannon, age: Imperial Age, stats: {hp: 80, attacks: {melee: 40, pierce: 0, siege: 20, heavy_siege: 40, ship: 40}, armors: {melee: 2, pierce: 5, siege: 0, gunpowder: 0}, costs: {wood: 225, gold: 225}}}
+
+  - id: genoese_crossbowman
+    name: Genoese Crossbowman line
+    building: Castle
+    source: https://aoe2techtree.net/#Italians
+    tiers:
+      - {id: genoese_crossbowman, name: Genoese Crossbowman, age: Castle Age, stats: {hp: 45, attacks: {pierce: 6, cavalry: 5, ship: 4, war_elephant: 5, standard_buildings: 0, camel: 4}, armors: {melee: 1, pierce: 0, archer: 0, unique_unit: 0, unblockable_melee: 0}, costs: {gold: 40, wood: 45}}}
+      - {id: elite_genoese_crossbowman, name: Elite Genoese Crossbowman, age: Imperial Age, stats: {hp: 50, attacks: {pierce: 6, cavalry: 7, ship: 5, war_elephant: 7, standard_buildings: 0, camel: 6}, armors: {melee: 1, pierce: 0, archer: 0, unique_unit: 0, unblockable_melee: 0}, costs: {gold: 40, wood: 45}}}
+
+  - id: condottiero
+    name: Condottiero
+    building: Barracks
+    source: https://aoe2techtree.net/#Italians
+    tiers:
+      - {id: condottiero, name: Condottiero, age: Imperial Age, stats: {hp: 80, attacks: {standard_buildings: 2, melee: 10, gunpowder: 10, camel: 0, cavalry: 0, archer: 0}, armors: {infantry: 0, melee: 1, pierce: 0, unique_unit: 0, unblockable_melee: 0, condottiero: 0}, costs: {food: 50, gold: 35}}}
+
+  - id: organ_gun
+    name: Organ Gun line
+    building: Castle
+    source: https://aoe2techtree.net/#Portuguese
+    tiers:
+      - {id: organ_gun, name: Organ Gun, age: Castle Age, stats: {hp: 50, attacks: {infantry: 2, all_buildings: 0, pierce: 6, ram: 1, skirmisher: 2, condottiero: -2}, armors: {melee: 2, siege: 0, pierce: 4, unique_unit: 0, gunpowder: 0, unblockable_melee: 0}, costs: {gold: 70, wood: 80}}}
+      - {id: elite_organ_gun, name: Elite Organ Gun, age: Imperial Age, stats: {hp: 70, attacks: {infantry: 2, all_buildings: 1, pierce: 8, ram: 1, skirmisher: 2, condottiero: -2}, armors: {melee: 2, siege: 0, pierce: 6, unique_unit: 0, gunpowder: 0, unblockable_melee: 0}, costs: {gold: 70, wood: 80}}}
+
+  - id: caravel
+    name: Caravel line
+    building: Dock
+    source: https://aoe2techtree.net/#Portuguese
+    tiers:
+      - {id: caravel, name: Caravel, age: Castle Age, stats: {hp: 130, attacks: {all_buildings: 11, ship: 0, pierce: 4, ram: 4, long_range_ship: 4}, armors: {ship: 0, melee: 0, pierce: 5, unique_unit: 0, unblockable_melee: 0, long_range_ship: 0}, costs: {gold: 43, wood: 90}}}
+      - {id: elite_caravel, name: Elite Caravel, age: Imperial Age, stats: {hp: 150, attacks: {all_buildings: 11, ship: 0, pierce: 7, ram: 4, long_range_ship: 6}, armors: {ship: 0, melee: 0, pierce: 6, unique_unit: 0, unblockable_melee: 0, long_range_ship: 0}, costs: {gold: 43, wood: 90}}}
+
+  - id: fire_lancer
+    name: Fire Lancer line
+    building: Barracks
+    source: https://aoe2techtree.net/#Vietnamese
+    tiers:
+      - {id: fire_lancer, name: Fire Lancer, age: Castle Age, stats: {hp: 65, attacks: {standard_buildings: 1, melee: 9, cavalry: 5, ship: 4, camel: 4, archer: 0, gunpowder: 0, war_elephant: 5}, armors: {shock_infantry: 0, infantry: 0, melee: 1, pierce: 0, unblockable_melee: 0, gunpowder: 0}, costs: {gold: 45, wood: 45}}}
+      - {id: elite_fire_lancer, name: Elite Fire Lancer, age: Imperial Age, stats: {hp: 85, attacks: {standard_buildings: 1, melee: 10, cavalry: 15, ship: 12, camel: 12, archer: 0, gunpowder: 0, war_elephant: 15}, armors: {shock_infantry: 0, infantry: 0, melee: 2, pierce: 1, unblockable_melee: 0, gunpowder: 0}, costs: {gold: 45, wood: 45}}}

@@ -1,0 +1,8 @@
+schema_version: 1
+metadata:
+  game: "Age of Empires II: Definitive Edition"
+  snapshot_date: "2026-09-06"
+  upstream_revision: "b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0"
+  upstream_data: "https://raw.githubusercontent.com/SiegeEngineers/aoe2techtree/b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0/data/data.json"
+  upstream_strings: "https://raw.githubusercontent.com/SiegeEngineers/aoe2techtree/b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0/data/locales/en/strings.json"
+  notes: "Civilization-specific unit and technology access uses aoe2techtree.net. Vietnamese, Italians, and Portuguese availability and new unit stats were verified on 2026-09-06; other existing stats are retained from 2026-06-30. Caravel HP bonuses assume the age of the selected tier. Primary-hit calculations include configured passive combat and resource-cost bonuses, but exclude terrain, accuracy, extra projectiles, splash, reload speed, range, and garrison effects."

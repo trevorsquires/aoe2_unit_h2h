@@ -1,0 +1,362 @@
+schema_version: 1
+civilizations:
+  - id: franks
+    name: Franks
+    source: "https://aoe2techtree.net/#Franks"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier, paladin]
+      throwing_axeman: [throwing_axeman, elite_throwing_axeman]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding]
+    bonuses:
+      - id: franks_mounted_hp
+        description: "Mounted units have +20% hit points starting in the Feudal Age."
+        applies_to: [scout_cavalry, knight]
+        modifiers: {hp_multiplier: 1.2}
+        source: "https://aoe2techtree.net/#Franks"
+
+  - id: goths
+    name: Goths
+    source: "https://aoe2techtree.net/#Goths"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      huskarl: [huskarl, elite_huskarl]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, bloodlines]
+    bonuses:
+      - id: goths_feudal_infantry_building_attack
+        description: "Infantry have +1 attack against Standard Buildings in the Feudal Age."
+        applies_to_tiers: [man_at_arms, spearman]
+        modifiers: {attacks: {standard_buildings: 1}}
+        source: "https://aoe2techtree.net/#Goths"
+      - id: goths_castle_infantry_building_attack
+        description: "Infantry have +2 attack against Standard Buildings in the Castle Age."
+        applies_to_tiers: [long_swordsman, pikeman, huskarl]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: "https://aoe2techtree.net/#Goths"
+      - id: goths_imperial_infantry_building_attack
+        description: "Infantry have +3 attack against Standard Buildings in the Imperial Age."
+        applies_to_tiers: [two_handed_swordsman, champion, halberdier, elite_huskarl]
+        modifiers: {attacks: {standard_buildings: 3}}
+        source: "https://aoe2techtree.net/#Goths"
+
+  - id: hindustanis
+    name: Hindustanis
+    source: "https://aoe2techtree.net/#Hindustanis"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      camel_rider: [camel_rider, heavy_camel_rider]
+      imperial_camel_rider: [imperial_camel_rider]
+      ghulam: [ghulam, elite_ghulam]
+      ram: [battering_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: hindustanis_gunpowder_armor
+        description: "Gunpowder units have +1/+1 armor."
+        applies_to: [hand_cannoneer, bombard_cannon]
+        modifiers: {armors: {melee: 1, pierce: 1}}
+        source: "https://aoe2techtree.net/#Hindustanis"
+      - id: hindustanis_camel_building_attack
+        description: "Camel units and light cavalry units have +2 attack against Standard Buildings."
+        applies_to: [camel_rider, imperial_camel_rider, scout_cavalry]
+        modifiers: {attacks: {standard_buildings: 2}}
+        source: "https://aoe2techtree.net/#Hindustanis"
+
+  - id: vietnamese
+    name: Vietnamese
+    source: "https://aoe2techtree.net/#Vietnamese"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher, imperial_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      rattan_archer: [rattan_archer, elite_rattan_archer]
+      fire_lancer: [fire_lancer, elite_fire_lancer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      battle_elephant: [battle_elephant, elite_battle_elephant]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines, chatras]
+    bonuses:
+      - id: vietnamese_archery_range_hp
+        description: "Archery Range units and Fire Lancers have +20% hit points."
+        applies_to: [archer, skirmisher, cavalry_archer, hand_cannoneer, fire_lancer]
+        modifiers: {hp_multiplier: 1.2}
+        source: https://aoe2techtree.net/#Vietnamese
+
+  - id: spanish
+    name: Spanish
+    source: "https://aoe2techtree.net/#Spanish"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier, paladin]
+      conquistador: [conquistador, elite_conquistador]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses: []
+
+  - id: huns
+    name: Huns
+    source: "https://aoe2techtree.net/#Huns"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier, paladin]
+      tarkan: [tarkan, elite_tarkan]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel]
+      scorpion: [scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding, bloodlines, parthian_tactics]
+    bonuses: []
+
+  - id: romans
+    name: Romans
+    source: "https://aoe2techtree.net/#Romans"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      centurion: [centurion, elite_centurion]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, chemistry, scale_mail, chain_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses: []
+
+  - id: bohemians
+    name: Bohemians
+    source: "https://aoe2techtree.net/#Bohemians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      hand_cannoneer: [hand_cannoneer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding]
+    bonuses:
+      - id: bohemians_spearman_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [spearman]
+        modifiers: {attacks: {cavalry: 3.75, war_elephant: 3.75}}
+        source: "https://aoe2techtree.net/#Bohemians"
+      - id: bohemians_pikeman_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [pikeman]
+        modifiers: {attacks: {cavalry: 5.5, war_elephant: 6.25}}
+        source: "https://aoe2techtree.net/#Bohemians"
+      - id: bohemians_halberdier_bonus_damage
+        description: "Spearman-line units deal +25% bonus damage."
+        applies_to_tiers: [halberdier]
+        modifiers: {attacks: {cavalry: 8, war_elephant: 7}}
+        source: "https://aoe2techtree.net/#Bohemians"
+
+  - id: ethiopians
+    name: Ethiopians
+    source: "https://aoe2techtree.net/#Ethiopians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      camel_rider: [camel_rider, heavy_camel_rider]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager, siege_onager]
+      scorpion: [scorpion, heavy_scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding]
+    bonuses: []
+
+  - id: bulgarians
+    name: Bulgarians
+    source: "https://aoe2techtree.net/#Bulgarians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram, siege_ram]
+      mangonel: [mangonel, onager, siege_onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, scale_barding, chain_barding, plate_barding, bloodlines, parthian_tactics]
+    bonuses: []
+
+  - id: britons
+    name: Britons
+    source: "https://aoe2techtree.net/#Britons"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer, heavy_cavalry_archer]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding]
+    bonuses: []
+
+  - id: bengalis
+    name: Bengalis
+    source: "https://aoe2techtree.net/#Bengalis"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      battle_elephant: [battle_elephant, elite_battle_elephant]
+      ram: [battering_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion, heavy_scorpion]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: bengalis_cavalry_skirmisher_attack
+        description: "Melee cavalry have +2 attack against Skirmishers."
+        applies_to: [scout_cavalry, battle_elephant]
+        modifiers: {attacks: {skirmisher: 2}}
+        source: "https://aoe2techtree.net/#Bengalis"
+
+  - id: italians
+    name: Italians
+    source: "https://aoe2techtree.net/#Italians"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      genoese_crossbowman: [genoese_crossbowman, elite_genoese_crossbowman]
+      condottiero: [condottiero]
+      scout_cavalry: [scout_cavalry, light_cavalry, hussar]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines]
+    bonuses:
+      - id: italians_foot_archer_condottiero_armor
+        description: "Archer-line units, Genoese Crossbowmen, and Condottieri have +1 melee/+1 pierce armor."
+        applies_to: [archer, genoese_crossbowman, condottiero]
+        modifiers: {armors: {melee: 1, pierce: 1}}
+        source: https://aoe2techtree.net/#Italians
+      - id: italians_gunpowder_discount
+        description: "Gunpowder units cost 20% less."
+        applies_to: [hand_cannoneer, bombard_cannon]
+        modifiers: {cost_multipliers: {food: 0.8, wood: 0.8, gold: 0.8}}
+        source: https://aoe2techtree.net/#Italians
+
+  - id: portuguese
+    name: Portuguese
+    source: "https://aoe2techtree.net/#Portuguese"
+    available_tiers:
+      villager: [villager]
+      militia: [militia, man_at_arms, long_swordsman, two_handed_swordsman, champion]
+      spearman: [spearman, pikeman, halberdier]
+      archer: [archer, crossbowman, arbalester]
+      skirmisher: [skirmisher, elite_skirmisher]
+      cavalry_archer: [cavalry_archer]
+      hand_cannoneer: [hand_cannoneer]
+      organ_gun: [organ_gun, elite_organ_gun]
+      caravel: [caravel, elite_caravel]
+      scout_cavalry: [scout_cavalry, light_cavalry]
+      knight: [knight, cavalier]
+      ram: [battering_ram, capped_ram]
+      mangonel: [mangonel, onager]
+      scorpion: [scorpion]
+      bombard_cannon: [bombard_cannon]
+    technologies: [loom, forging, iron_casting, blast_furnace, fletching, bodkin_arrow, bracer, chemistry, scale_mail, chain_mail, plate_mail, gambesons, padded_archer, leather_archer, ring_archer, scale_barding, chain_barding, plate_barding, bloodlines, careening, dry_dock]
+    bonuses:
+      - id: portuguese_gold_discount
+        description: "All units cost 20% less gold."
+        applies_to: [villager, militia, spearman, archer, skirmisher, cavalry_archer, hand_cannoneer, organ_gun, caravel, scout_cavalry, knight, ram, mangonel, scorpion, bombard_cannon]
+        modifiers: {cost_multipliers: {gold: 0.8}}
+        source: https://aoe2techtree.net/#Portuguese
+      - id: portuguese_caravel_hp
+        description: "Ships have +15% HP in Castle Age (selected tier age)."
+        applies_to_tiers: [caravel]
+        modifiers: {hp_multiplier: 1.15}
+        source: https://aoe2techtree.net/#Portuguese
+      - id: portuguese_elite_caravel_hp
+        description: "Ships have +20% HP in Imperial Age (selected tier age)."
+        applies_to_tiers: [elite_caravel]
+        modifiers: {hp_multiplier: 1.2}
+        source: https://aoe2techtree.net/#Portuguese

@@ -1,0 +1,318 @@
+{
+  "revision": "b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0",
+  "source": "https://github.com/SiegeEngineers/aoe2techtree/blob/b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0/data/data.json",
+  "items": {
+    "House": {
+      "kind": "building",
+      "cost": {
+        "wood": 25
+      },
+      "seconds": 25,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 70
+    },
+    "Mill": {
+      "kind": "building",
+      "cost": {
+        "wood": 100
+      },
+      "seconds": 35,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 68
+    },
+    "Lumber Camp": {
+      "kind": "building",
+      "cost": {
+        "wood": 100
+      },
+      "seconds": 35,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 562
+    },
+    "Mining Camp": {
+      "kind": "building",
+      "cost": {
+        "wood": 100
+      },
+      "seconds": 35,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 584
+    },
+    "Barracks": {
+      "kind": "building",
+      "cost": {
+        "wood": 175
+      },
+      "seconds": 50,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 12
+    },
+    "Stable": {
+      "kind": "building",
+      "cost": {
+        "wood": 175
+      },
+      "seconds": 50,
+      "age": 2,
+      "facility": null,
+      "requires": [
+        "Barracks"
+      ],
+      "source_id": 101
+    },
+    "Archery Range": {
+      "kind": "building",
+      "cost": {
+        "wood": 175
+      },
+      "seconds": 50,
+      "age": 2,
+      "facility": null,
+      "requires": [
+        "Barracks"
+      ],
+      "source_id": 87
+    },
+    "Blacksmith": {
+      "kind": "building",
+      "cost": {
+        "wood": 150
+      },
+      "seconds": 40,
+      "age": 2,
+      "facility": null,
+      "requires": [],
+      "source_id": 103
+    },
+    "Market": {
+      "kind": "building",
+      "cost": {
+        "wood": 175
+      },
+      "seconds": 60,
+      "age": 2,
+      "facility": null,
+      "requires": [
+        "Mill"
+      ],
+      "source_id": 84
+    },
+    "Farm": {
+      "kind": "building",
+      "cost": {
+        "wood": 60
+      },
+      "seconds": 15,
+      "age": 1,
+      "facility": null,
+      "requires": [],
+      "source_id": 50
+    },
+    "Villager": {
+      "kind": "unit",
+      "cost": {
+        "food": 50
+      },
+      "seconds": 25,
+      "age": 1,
+      "facility": "Town Center",
+      "requires": [],
+      "source_id": 83
+    },
+    "Scout Cavalry": {
+      "kind": "unit",
+      "cost": {
+        "food": 80
+      },
+      "seconds": 30,
+      "age": 2,
+      "facility": "Stable",
+      "requires": [],
+      "source_id": 448
+    },
+    "Archer": {
+      "kind": "unit",
+      "cost": {
+        "gold": 45,
+        "wood": 25
+      },
+      "seconds": 35,
+      "age": 2,
+      "facility": "Archery Range",
+      "requires": [],
+      "source_id": 4
+    },
+    "Spearman": {
+      "kind": "unit",
+      "cost": {
+        "food": 35,
+        "wood": 25
+      },
+      "seconds": 22,
+      "age": 2,
+      "facility": "Barracks",
+      "requires": [],
+      "source_id": 93
+    },
+    "Militia": {
+      "kind": "unit",
+      "cost": {
+        "food": 50,
+        "gold": 20
+      },
+      "seconds": 21,
+      "age": 1,
+      "facility": "Barracks",
+      "requires": [],
+      "source_id": 74
+    },
+    "Knight": {
+      "kind": "unit",
+      "cost": {
+        "food": 60,
+        "gold": 75
+      },
+      "seconds": 30,
+      "age": 3,
+      "facility": "Stable",
+      "requires": [],
+      "source_id": 38
+    },
+    "Loom": {
+      "kind": "tech",
+      "cost": {
+        "gold": 50
+      },
+      "seconds": 25,
+      "age": 1,
+      "facility": "Town Center",
+      "requires": [],
+      "source_id": 22
+    },
+    "Feudal Age": {
+      "kind": "tech",
+      "cost": {
+        "food": 500
+      },
+      "seconds": 130,
+      "age": 1,
+      "facility": "Town Center",
+      "requires": [],
+      "source_id": 101
+    },
+    "Castle Age": {
+      "kind": "tech",
+      "cost": {
+        "food": 800,
+        "gold": 200
+      },
+      "seconds": 160,
+      "age": 2,
+      "facility": "Town Center",
+      "requires": [],
+      "source_id": 102
+    },
+    "Double-Bit Axe": {
+      "kind": "tech",
+      "cost": {
+        "food": 100,
+        "wood": 50
+      },
+      "seconds": 25,
+      "age": 2,
+      "facility": "Lumber Camp",
+      "requires": [],
+      "source_id": 202
+    },
+    "Horse Collar": {
+      "kind": "tech",
+      "cost": {
+        "food": 75,
+        "wood": 75
+      },
+      "seconds": 20,
+      "age": 2,
+      "facility": "Mill",
+      "requires": [],
+      "source_id": 14
+    },
+    "Gold Mining": {
+      "kind": "tech",
+      "cost": {
+        "food": 100,
+        "wood": 75
+      },
+      "seconds": 30,
+      "age": 2,
+      "facility": "Mining Camp",
+      "requires": [],
+      "source_id": 55
+    },
+    "Forging": {
+      "kind": "tech",
+      "cost": {
+        "food": 150
+      },
+      "seconds": 50,
+      "age": 2,
+      "facility": "Blacksmith",
+      "requires": [],
+      "source_id": 67
+    },
+    "Fletching": {
+      "kind": "tech",
+      "cost": {
+        "food": 100,
+        "gold": 50
+      },
+      "seconds": 30,
+      "age": 2,
+      "facility": "Blacksmith",
+      "requires": [],
+      "source_id": 199
+    },
+    "Scale Mail Armor": {
+      "kind": "tech",
+      "cost": {
+        "food": 100
+      },
+      "seconds": 40,
+      "age": 2,
+      "facility": "Blacksmith",
+      "requires": [],
+      "source_id": 74
+    },
+    "Padded Archer Armor": {
+      "kind": "tech",
+      "cost": {
+        "food": 100
+      },
+      "seconds": 40,
+      "age": 2,
+      "facility": "Blacksmith",
+      "requires": [],
+      "source_id": 211
+    },
+    "Scale Barding Armor": {
+      "kind": "tech",
+      "cost": {
+        "food": 150
+      },
+      "seconds": 45,
+      "age": 2,
+      "facility": "Blacksmith",
+      "requires": [],
+      "source_id": 81
+    }
+  }
+}

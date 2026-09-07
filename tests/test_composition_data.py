@@ -75,7 +75,7 @@ def test_unit_profiles_reference_existing_combat_tiers(data):
 
 
 def test_rejects_unknown_unit_profile_reference(tmp_path: Path):
-    raw = yaml.safe_load(Path("data/aoe2_lategame_2026-07-12.yaml").read_text(encoding="utf-8"))
+    raw = yaml.safe_load(Path("data/compositions.yaml").read_text(encoding="utf-8"))
     raw["civilizations"][0]["unit_profiles"].append("not_a_unit")
     invalid = tmp_path / "invalid.yaml"
     invalid.write_text(yaml.safe_dump(raw), encoding="utf-8")
@@ -85,7 +85,7 @@ def test_rejects_unknown_unit_profile_reference(tmp_path: Path):
 
 
 def test_rejects_technology_without_combat_or_tactical_data(tmp_path: Path):
-    raw = yaml.safe_load(Path("data/aoe2_lategame_2026-07-12.yaml").read_text(encoding="utf-8"))
+    raw = yaml.safe_load(Path("data/compositions.yaml").read_text(encoding="utf-8"))
     raw["civilizations"][0]["technologies"].append("mystery_tech")
     invalid = tmp_path / "invalid.yaml"
     invalid.write_text(yaml.safe_dump(raw), encoding="utf-8")

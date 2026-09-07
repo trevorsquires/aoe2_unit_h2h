@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
-from math import floor
+from math import floor, isfinite
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
@@ -12,7 +12,15 @@ from typing import Any, Mapping, Sequence
 import yaml
 
 
-DEFAULT_DATA_PATH = Path(__file__).parent / "data" / "aoe2_de_2026-06-30.yaml"
+DEFAULT_DATA_PATH = Path(__file__).parent / "data"
+COMBAT_DATA_FILES = {
+    "metadata": "metadata.yaml",
+    "unit_lines": "unit_lines.yaml",
+    "upgrades": "technologies.yaml",
+    "civilizations": "civilizations.yaml",
+}
+AGE_NAMES = ("Dark Age", "Feudal Age", "Castle Age", "Imperial Age")
+AGE_RANK = {age: rank for rank, age in enumerate(AGE_NAMES)}
 MISSING_ARMOR = 1000
 
 
@@ -85,6 +93,7 @@ class CivilizationBonus:
     applies_to_tiers: frozenset[str]
     hp: float
     hp_multiplier: float
+    cost_multipliers: Mapping[str, float]
     attacks: Mapping[str, float]
     armors: Mapping[str, float]
     source: str
@@ -110,16 +119,28 @@ class CombatDataset:
     upgrades: Mapping[str, Upgrade]
     civilizations: Mapping[str, CombatCivilization]
 
-    def upgrades_for(self, line_id: str, civilization_id: str = "generic") -> tuple[Upgrade, ...]:
+    def upgrades_for(
+        self,
+        line_id: str,
+        civilization_id: str = "generic",
+        age: str | None = None,
+    ) -> tuple[Upgrade, ...]:
         if line_id not in self.lines:
             raise KeyError(f"Unknown unit line: {line_id}")
+        maximum_age = _age_rank(age) if age is not None else None
         if civilization_id == "generic":
-            return tuple(upgrade for upgrade in self.upgrades.values() if line_id in upgrade.applies_to)
+            return tuple(
+                upgrade
+                for upgrade in self.upgrades.values()
+                if line_id in upgrade.applies_to
+                and (maximum_age is None or _age_rank(upgrade.age) <= maximum_age)
+            )
         civilization = self.civilization(civilization_id)
         return tuple(
             upgrade
             for upgrade in self.upgrades.values()
             if upgrade.id in civilization.technology_ids and line_id in upgrade.applies_to
+            and (maximum_age is None or _age_rank(upgrade.age) <= maximum_age)
         )
 
     @property
@@ -137,22 +158,40 @@ class CombatDataset:
         except KeyError as exc:
             raise KeyError(f"Unknown civilization: {civilization_id}") from exc
 
-    def line_ids_for(self, civilization_id: str) -> tuple[str, ...]:
-        if civilization_id == "generic":
-            return tuple(self.lines)
-        civilization = self.civilization(civilization_id)
-        return tuple(line_id for line_id in self.lines if line_id in civilization.available_tiers)
+    def line_ids_for(self, civilization_id: str, age: str | None = None) -> tuple[str, ...]:
+        return tuple(
+            line_id
+            for line_id in self.lines
+            if self.tier_ids_for(civilization_id, line_id, age, unavailable_ok=True)
+        )
 
-    def tier_ids_for(self, civilization_id: str, line_id: str) -> tuple[str, ...]:
+    def tier_ids_for(
+        self,
+        civilization_id: str,
+        line_id: str,
+        age: str | None = None,
+        *,
+        unavailable_ok: bool = False,
+    ) -> tuple[str, ...]:
         if line_id not in self.lines:
             raise KeyError(f"Unknown unit line: {line_id}")
+        maximum_age = _age_rank(age) if age is not None else None
         if civilization_id == "generic":
-            return tuple(tier.id for tier in self.lines[line_id].tiers)
-        civilization = self.civilization(civilization_id)
-        try:
-            return civilization.available_tiers[line_id]
-        except KeyError as exc:
-            raise KeyError(f"{civilization.name} cannot field {line_id}") from exc
+            available = {tier.id for tier in self.lines[line_id].tiers}
+        else:
+            civilization = self.civilization(civilization_id)
+            try:
+                available = set(civilization.available_tiers[line_id])
+            except KeyError as exc:
+                if unavailable_ok:
+                    return ()
+                raise KeyError(f"{civilization.name} cannot field {line_id}") from exc
+        return tuple(
+            tier.id
+            for tier in self.lines[line_id].tiers
+            if tier.id in available
+            and (maximum_age is None or _age_rank(tier.age) <= maximum_age)
+        )
 
 
 @dataclass(frozen=True)
@@ -252,6 +291,38 @@ def _required_text(raw: Mapping[str, Any], key: str, context: str) -> str:
     return value.strip()
 
 
+def _age_rank(age: str) -> int:
+    try:
+        return AGE_RANK[age]
+    except KeyError as exc:
+        raise ValueError(f"Unknown age: {age}") from exc
+
+
+def _load_yaml(path: Path) -> Any:
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        raise DataValidationError(f"Could not load {path}: {exc}") from exc
+
+
+def _load_combat_raw(path: Path) -> Mapping[str, Any]:
+    if path.is_file():
+        raw = _load_yaml(path)
+        if not isinstance(raw, Mapping):
+            raise DataValidationError("Dataset root must be a mapping")
+        return raw
+
+    raw: dict[str, Any] = {"schema_version": 1}
+    for key, filename in COMBAT_DATA_FILES.items():
+        component = _load_yaml(path / filename)
+        if not isinstance(component, Mapping) or key not in component:
+            raise DataValidationError(f"{filename} must contain a {key} mapping or list")
+        raw[key] = component[key]
+        if "schema_version" in component and component["schema_version"] != 1:
+            raise DataValidationError(f"Only schema_version 1 is supported in {filename}")
+    return raw
+
+
 def _validate_source(source: str, context: str) -> None:
     allowed_prefixes = (
         "https://ageofempires.fandom.com/wiki/",
@@ -278,15 +349,10 @@ def _parse_stats(raw: Any, context: str) -> UnitStats:
 
 
 def load_dataset(path: str | Path = DEFAULT_DATA_PATH) -> CombatDataset:
-    """Load and fully validate a versioned YAML combat dataset."""
+    """Load and fully validate the thematic YAML combat dataset."""
 
     data_path = Path(path)
-    try:
-        raw = yaml.safe_load(data_path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
-        raise DataValidationError(f"Could not load {data_path}: {exc}") from exc
-    if not isinstance(raw, Mapping):
-        raise DataValidationError("Dataset root must be a mapping")
+    raw = _load_combat_raw(data_path)
     if raw.get("schema_version") != 1:
         raise DataValidationError("Only schema_version 1 is supported")
 
@@ -333,6 +399,10 @@ def load_dataset(path: str | Path = DEFAULT_DATA_PATH) -> CombatDataset:
                     stats=_parse_stats(tier_raw.get("stats"), f"{tier_context}.stats"),
                 )
             )
+            try:
+                _age_rank(tiers[-1].age)
+            except ValueError as exc:
+                raise DataValidationError(f"{tier_context}.age is invalid") from exc
         lines[line_id] = UnitLine(line_id, name, building, tuple(tiers), source)
 
     raw_upgrades = raw.get("upgrades")
@@ -374,6 +444,10 @@ def load_dataset(path: str | Path = DEFAULT_DATA_PATH) -> CombatDataset:
             armors=armors,
             source=source,
         )
+        try:
+            _age_rank(upgrades[upgrade_id].age)
+        except ValueError as exc:
+            raise DataValidationError(f"{context}.age is invalid") from exc
 
     civilizations = _parse_civilizations(raw.get("civilizations", []), lines, upgrades)
 
@@ -413,7 +487,16 @@ def _parse_bonus(raw: Any, context: str, lines: Mapping[str, UnitLine]) -> Civil
         raise DataValidationError(f"{context}.modifiers.hp_multiplier must be numeric")
     attacks = _parse_optional_mapping(modifiers.get("attacks"), f"{context}.modifiers.attacks")
     armors = _parse_optional_mapping(modifiers.get("armors"), f"{context}.modifiers.armors")
-    if not hp and hp_multiplier == 1 and not attacks and not armors:
+    cost_multipliers = _parse_optional_mapping(
+        modifiers.get("cost_multipliers"), f"{context}.modifiers.cost_multipliers"
+    )
+    if set(cost_multipliers) - {"food", "wood", "gold", "stone"}:
+        raise DataValidationError(f"{context}.modifiers.cost_multipliers has unknown resources")
+    if any(not isfinite(value) or value < 0 for value in cost_multipliers.values()):
+        raise DataValidationError(f"{context}.modifiers.cost_multipliers must be finite and non-negative")
+    if not hp and hp_multiplier == 1 and not attacks and not armors and not any(
+        value != 1 for value in cost_multipliers.values()
+    ):
         raise DataValidationError(f"{context} has no effective modifier")
     source = _required_text(raw, "source", context)
     _validate_source(source, context)
@@ -424,6 +507,7 @@ def _parse_bonus(raw: Any, context: str, lines: Mapping[str, UnitLine]) -> Civil
         applies_to_tiers=applies_to_tiers,
         hp=float(hp),
         hp_multiplier=float(hp_multiplier),
+        cost_multipliers=cost_multipliers,
         attacks=attacks,
         armors=armors,
         source=source,
@@ -520,6 +604,7 @@ def resolve_unit(
     tier_id: str,
     upgrade_ids: Sequence[str] = (),
     *,
+    age: str | None = None,
     dataset: CombatDataset | None = None,
 ) -> ResolvedUnit:
     """Resolve a configured tier and independent research choices into final stats."""
@@ -532,6 +617,8 @@ def resolve_unit(
     tier = next((candidate for candidate in line.tiers if candidate.id == tier_id), None)
     if tier is None:
         raise ValueError(f"Unknown tier {tier_id!r} for unit line {line_id!r}")
+    if age is not None and _age_rank(tier.age) > _age_rank(age):
+        raise ValueError(f"{tier.name} is not available in {age}")
     if len(set(upgrade_ids)) != len(upgrade_ids):
         raise ValueError("upgrade_ids cannot contain duplicates")
 
@@ -546,6 +633,8 @@ def resolve_unit(
             raise ValueError(f"Unknown upgrade: {upgrade_id}") from exc
         if line_id not in upgrade.applies_to:
             raise ValueError(f"{upgrade.name} does not apply to {line.name}")
+        if age is not None and _age_rank(upgrade.age) > _age_rank(age):
+            raise ValueError(f"{upgrade.name} is not available in {age}")
         selected.append(upgrade)
         hp += upgrade.hp
         for armor_class, amount in upgrade.attacks.items():
@@ -591,7 +680,12 @@ def _apply_bonus(unit: ResolvedUnit, bonus: CivilizationBonus) -> ResolvedUnit:
         hp=hp,
         attacks=MappingProxyType(attacks),
         armors=MappingProxyType(armors),
-        costs=unit.costs,
+        costs=ResourceCost(
+            **{
+                resource: getattr(unit.costs, resource) * bonus.cost_multipliers.get(resource, 1)
+                for resource in ("food", "wood", "gold", "stone")
+            }
+        ),
         upgrade_ids=unit.upgrade_ids,
         upgrade_names=unit.upgrade_names,
         civilization_id=unit.civilization_id,
@@ -607,13 +701,14 @@ def resolve_civilization_unit(
     tier_id: str,
     upgrade_ids: Sequence[str] = (),
     *,
+    age: str | None = None,
     dataset: CombatDataset | None = None,
 ) -> ResolvedUnit:
     """Resolve a unit for one civilization, enforcing that civ's unit and tech access."""
 
     data = dataset or get_dataset()
     if civilization_id != "generic":
-        tier_ids = data.tier_ids_for(civilization_id, line_id)
+        tier_ids = data.tier_ids_for(civilization_id, line_id, age)
         civilization = data.civilization(civilization_id)
         if tier_id not in tier_ids:
             raise ValueError(f"{civilization.name} cannot field {tier_id}")
@@ -622,7 +717,7 @@ def resolve_civilization_unit(
             raise ValueError(
                 f"{civilization.name} cannot research upgrades: {sorted(unavailable_upgrades)}"
             )
-    unit = resolve_unit(line_id, tier_id, upgrade_ids, dataset=data)
+    unit = resolve_unit(line_id, tier_id, upgrade_ids, age=age, dataset=data)
     unit = ResolvedUnit(
         line_id=unit.line_id,
         tier_id=unit.tier_id,
@@ -652,6 +747,10 @@ def calculate_damage(attacker: ResolvedUnit, defender: ResolvedUnit) -> DamageRe
 
     contributions: dict[str, float] = {}
     for armor_class, attack in attacker.attacks.items():
+        # Negative bonus attacks (e.g. gunpowder vs. Condottieri) only apply
+        # when the defender actually belongs to that armor class.
+        if attack < 0 and armor_class not in defender.armors:
+            continue
         armor = defender.armors.get(armor_class, MISSING_ARMOR)
         contribution = max(min(0.0, attack), attack - armor)
         if contribution:

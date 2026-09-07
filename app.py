@@ -7,6 +7,7 @@ import html
 import streamlit as st
 
 from damage_calculations import (
+    AGE_NAMES,
     CombatDataset,
     DamageResult,
     ResolvedUnit,
@@ -106,7 +107,13 @@ def unit_controls(side: str, title: str, data: CombatDataset, default_index: int
             format_func=data.civilization_name,
             key=f"{side}_civilization",
         )
-        line_ids = list(data.line_ids_for(civilization_id))
+        selected_age = st.selectbox(
+            "Age",
+            AGE_NAMES,
+            index=len(AGE_NAMES) - 1,
+            key=f"{side}_age",
+        )
+        line_ids = list(data.line_ids_for(civilization_id, selected_age))
         line_id = st.selectbox(
             "Unit line",
             line_ids,
@@ -115,32 +122,40 @@ def unit_controls(side: str, title: str, data: CombatDataset, default_index: int
             key=f"{side}_line",
         )
         line = data.lines[line_id]
-        tier_ids = list(data.tier_ids_for(civilization_id, line_id))
+        tier_ids = list(data.tier_ids_for(civilization_id, line_id, selected_age))
         tier_by_id = {tier.id: tier for tier in line.tiers}
         tier_id = st.radio(
             "Unit tier",
             tier_ids,
+            index=len(tier_ids) - 1,
             format_func=lambda item: tier_by_id[item].name,
-            key=f"{side}_{civilization_id}_{line_id}_tier",
+            key=f"{side}_{civilization_id}_{selected_age}_{line_id}_tier",
         )
         selected_tier = tier_by_id[tier_id]
         st.caption(f"{selected_tier.age} | {line.building}")
 
-        upgrades = data.upgrades_for(line_id, civilization_id)
+        upgrades = data.upgrades_for(line_id, civilization_id, selected_age)
         selected_upgrades: list[str] = []
         st.markdown("##### Research")
         if upgrades:
             for upgrade in upgrades:
                 if st.checkbox(
                     upgrade.name,
-                    key=f"{side}_{civilization_id}_{line_id}_{upgrade.id}",
+                    key=f"{side}_{civilization_id}_{selected_age}_{line_id}_{upgrade.id}",
                     help=upgrade_effect_text(upgrade),
                 ):
                     selected_upgrades.append(upgrade.id)
         else:
             st.caption("No result-affecting research for this civ and unit in this dataset.")
 
-    return resolve_civilization_unit(civilization_id, line_id, tier_id, selected_upgrades, dataset=data)
+    return resolve_civilization_unit(
+        civilization_id,
+        line_id,
+        tier_id,
+        selected_upgrades,
+        age=selected_age,
+        dataset=data,
+    )
 
 
 def effective_card(unit: ResolvedUnit) -> None:
@@ -214,7 +229,7 @@ def breakdown(result: DamageResult) -> None:
 data = dataset()
 st.title("AoE2 Damage Lab")
 st.markdown(
-    f'<p class="subtle">Civilization-aware Definitive Edition combat | dataset snapshot {data.snapshot_date}</p>',
+    '<p class="subtle">Civilization-aware Definitive Edition combat | current local dataset</p>',
     unsafe_allow_html=True,
 )
 
