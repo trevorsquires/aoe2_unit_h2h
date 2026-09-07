@@ -8,6 +8,7 @@ from build_planner.models import (
     example_plan, opening_plan, normalize_rows, parse_time, parse_villagers, steps_from_rows,
 )
 from build_planner.simulation import simulate
+from build_planner.summary import summarize_build
 
 
 def assumptions(**kwargs):
@@ -298,6 +299,46 @@ def test_bulk_farm_transition_keeps_workers_gathering_until_all_plots_affordable
     assert r.steps[-1]["Started"] == "00:01"
     assert r.snapshots[1]["Wood spent"] == 120
     assert r.snapshots[1]["V Building"] == 2
+
+
+def test_simple_summary_collapses_adjacent_farm_transitions():
+    a = assumptions(starting_resources=dict(food=200., wood=180., gold=100., stone=200.))
+    steps = [
+        Step(0, "Assign", "Wood", (1, 2, 3), step_id="wood"),
+        Step(0, "Assign", "Farm", source_job="Wood", step_id="farm"),
+        Step(0, "Assign", "Farm", source_job="Wood", trigger="Step completed", value="farm", step_id="farm-2"),
+        Step(0, "Assign", "Farm", source_job="Wood", trigger="Step completed", value="farm-2", step_id="farm-3"),
+    ]
+    result = simulate(steps, a, duration=20, auto_villagers=False)
+    summary = summarize_build(steps, result.steps)
+    assert "Rows" not in summary[1]
+    assert summary[1]["Summary"] == "Move 3 villagers from Wood to farms"
+    assert summary[1]["Details"] == "3 villagers assigned across 3 farm steps"
+
+
+def test_simple_summary_counts_bulk_farm_workers_not_rows():
+    a = assumptions(starting_resources=dict(food=200., wood=360., gold=100., stone=200.))
+    steps = [
+        Step(0, "Assign", "Wood", (1, 2, 3, 4, 5, 6), step_id="wood"),
+        Step(0, "Assign", "Farm", source_job="Wood", selection_count=3, step_id="farms"),
+    ]
+    result = simulate(steps, a, duration=20, auto_villagers=False)
+    summary = summarize_build(steps, result.steps)
+    assert summary[1]["Summary"] == "Move 3 villagers from Wood to farms"
+    assert summary[1]["Details"] == "3 villagers assigned across 1 farm step"
+
+
+def test_simple_summary_distinguishes_next_villagers_from_reassignments():
+    steps = [
+        Step(0, "Assign", "Gold", (4, 5, 6), step_id="gold"),
+        Step(0, "Assign", "Wood", source_job="Gold", selection_count=2, trigger="Step completed", value="gold", step_id="wood"),
+        Step(0, "Assign", "Berries", (4,), trigger="Step completed", value="wood", step_id="berries"),
+    ]
+    result = simulate(steps, assumptions(starting_houses=2), duration=80)
+    summary = summarize_build(steps, result.steps)
+    assert summary[0]["Summary"] == "Next 3 villagers go to Gold"
+    assert summary[1]["Summary"] == "Move 2 villagers from Gold to Wood"
+    assert summary[2]["Summary"] == "Assign 1 villager to Berries"
 
 
 def test_food_depletion_moves_all_remaining_gatherers_at_next_boundary():

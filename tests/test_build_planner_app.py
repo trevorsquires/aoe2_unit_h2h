@@ -17,6 +17,7 @@ def test_planner_renders_timeline_and_assumption_changes_recalculate():
     assert [t.label for t in app.tabs] == ["Timeline", "Plan", "Advanced"]
     assert len(app.get("vega_lite_chart")) == 5
     assert any("Villager assignment tuple" in item.value for item in app.markdown)
+    assert any("Simple summary" in item.value for item in app.markdown)
     assert app.metric[0].value != "—"
     assert app.metric[1].value != "—"
     food = app.metric[4].value

@@ -33,6 +33,7 @@ from build_planner.models import (
 )
 from build_planner.simulation import simulate
 from build_planner.editing import insert_row
+from build_planner.summary import summarize_build
 
 
 st.set_page_config(page_title="AoE2 Build Planner", page_icon="⏱", layout="wide")
@@ -479,6 +480,11 @@ with timeline_tab:
         c1.dataframe(pd.DataFrame([{"Job": j, "Villagers": at[f"V {j}"]} for j in jobs]), hide_index=True)
         c2.write({"Buildings": at["Buildings"], "Units": at["Units"], "Technologies": at["Technologies"],
                   "Natural food remaining": {j: round(at[f"Remaining {j}"], 1) for j in a.supplies}})
+    parsed_steps = steps_from_rows(rows)
+    st.markdown("**Simple summary**")
+    summary_frame = pd.DataFrame(summarize_build(parsed_steps, result.steps))
+    st.dataframe(summary_frame, hide_index=True, use_container_width=True)
+    st.caption("Repeated adjacent rows are collapsed after simulation, so farm chains, house chains, and similar actions read like build-order notes.")
     st.markdown("**Step results**")
     st.dataframe(pd.DataFrame(result.steps), hide_index=True, use_container_width=True)
     st.caption("Wait counts only seconds blocked after triggering; dormant time is separate. Unit batches can wait between units. "
